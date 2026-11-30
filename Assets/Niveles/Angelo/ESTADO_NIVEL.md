@@ -2,7 +2,7 @@
 
 Última actualización: 2026-11-30 - America/Lima.
 
-Última tarea: construir y verificar S07, el laberinto E1–E3, desde los tres accesos de S02 y el puesto de S06 hasta el corte del vestíbulo.
+Última tarea: construir y comprobar S08, desde la llegada de E2 hasta el vestíbulo, filtración y el corte del pasillo de huida.
 
 ## Objetivo del nivel
 
@@ -10,7 +10,7 @@ Desarrollar un nivel propio, jugable y con acabado profesional dentro de un jueg
 
 Carpeta de trabajo: `Assets/Niveles/Angelo/`.
 
-El nivel se construye por secciones a partir del plano S01–S10. Están guardadas S01–S06. Desde el cruce se puede seguir el pasillo principal, bajar al laberinto A–D o entrar por el norte a servicio y Ocupante. El laberinto inferior permite regresar por el ramal B o llegar por el pasillo plegado a mantenimiento. Desde el extremo este del pasillo principal se alcanza la salida por el perímetro y la sala mecánica. La guía `ARQUITECTURA_MAESTRA.md` contiene la escala, las cotas y las uniones. `ESTADO_ARQUITECTURA.md` registra las pruebas y los encuentros pendientes.
+El nivel se construye por secciones a partir del plano S01–S10. Están guardadas S01–S08. El laberinto E1–E3 comunica el pasillo principal y el puesto del módulo con el vestíbulo y filtración. Desde el cruce se puede seguir el pasillo principal, bajar al laberinto A–D o entrar por el norte a servicio y Ocupante. El laberinto inferior permite regresar por el ramal B o llegar por el pasillo plegado a mantenimiento. Desde el extremo este del pasillo principal se alcanza la salida por el perímetro y la sala mecánica. La guía `ARQUITECTURA_MAESTRA.md` contiene la escala, las cotas y las uniones. `ESTADO_ARQUITECTURA.md` registra las pruebas y los encuentros pendientes.
 
 ## Método de trabajo acordado
 
@@ -40,15 +40,17 @@ El nivel se construye por secciones a partir del plano S01–S10. Están guardad
 
 El jugador aparece en (−31,50, 1,025, −11,80), frente a la puerta de S01. Tras vigilancia, las gradas llegan a un rellano de +1,20 m antes del cruce. La entrada, el vano de vigilancia y el paso al cruce miden 2,17 m, 5,68 m y 5,12 m de ancho libre. El paso hacia S02 tiene techo a +3,60 m. El cruce y el ramal B dan acceso a las cuatro salas de S03, con suelos a 0,00, +1,20, −1,20 y +0,60 m respectivamente y altura libre de 4,80 m en cada sala. Desde S03, S04 continúa a −0,60 m y asciende nueve gradas hasta el rellano y la sala de mantenimiento a +1,20 m. La sala tiene el techo a +6,00 m y 4,80 m libres. En S05, una escalera de seis contrahuellas de 0,20 m conecta el perímetro con el rellano superior, la sala mecánica y la salida a +1,20 m. Ambas salas tienen 4,80 m libres. El portón abierto ofrece un paso de 4,20 × 3,60 m. La escena conserva su contexto local y la luz direccional desactivada. Cada sección dispone de focos interiores propios.
 
-En S06, servicio, Ocupante, el recinto lateral y el puesto del módulo comparten suelo a 0,00 m y techo a +4,80 m. Se entra desde el cruce por un vano abierto de 2,40 × 4,80 m. Tres puertas comunican las salas entre sí. Otras dos dan al corte del retorno B y al futuro laberinto E1–E3. Los cinco marcos tienen dintel a +2,85 m y hoja abierta. La posición de los accesos y sus anchuras terminadas figuran en la guía maestra.
+En S06, servicio, Ocupante, el recinto lateral y el puesto del módulo comparten suelo a 0,00 m y techo a +4,80 m. Se entra desde el cruce por un vano abierto de 2,40 × 4,80 m. Tres puertas comunican las salas entre sí. Otras dos dan al corte del retorno B y al laberinto E1–E3. Los cinco marcos tienen dintel a +2,85 m y hoja abierta. La posición de los accesos y sus anchuras terminadas figuran en la guía maestra.
 
-En S07, E1 queda a +0,60 m, E2 a −1,20 m y E3 a +1,20 m. Cada sala tiene 4,80 m libres. Seis escaleras conectan las galerías con las salas. El encuentro con S08 queda preparado a −1,20 m y mide 1,40 × 3,60 m.
+En S07, E1 queda a +0,60 m, E2 a −1,20 m y E3 a +1,20 m. Cada sala tiene 4,80 m libres. Seis escaleras conectan las galerías con las salas. El enlace con S08 se recorre a −1,20 m y mide 1,40 × 3,60 m.
 
-Las siete raíces de sección, desde `S01_AccesoVigilancia` hasta `S07_LaberintoE1_E3`, son hijas de `Arquitectura_Angelo`. El replanteo de los diez sectores está en `Arquitectura_Angelo/Replanteo`.
+En S08, el vestíbulo y filtración comparten suelo a −1,20 m y techo a +3,60 m. Dos puertas abiertas enlazan los recintos con E2. Una mampara separa la zona sur, accesible por el lado oeste. El corte norte hacia S09 ofrece 3,80 × 3,60 m.
+
+Las ocho raíces de sección, desde `S01_AccesoVigilancia` hasta `S08_VestibuloFiltracion`, son hijas de `Arquitectura_Angelo`. El replanteo de los diez sectores está en `Arquitectura_Angelo/Replanteo`.
 
 | Recurso | Ruta relativa a la carpeta de Angelo | Estado |
 | --- | --- | --- |
-| Escena | `Scenes/NivelAngelo.unity` | S01–S06 guardadas y probadas en Play Mode |
+| Escena | `Scenes/NivelAngelo.unity` | S01–S08 guardadas y probadas en Play Mode |
 | Jugador | `Prefabs/PlayerAngelo.prefab` | Prefab regular independiente, no variante del jugador original |
 | Movimiento | `Scripts/PlayerMovementAngelo.cs` | Copia local adaptada para eliminar referencias al sistema de interacción original |
 | Cámara | `Scripts/CamaraAngelo.cs` | Copia local sin componente de videograbadora |
@@ -68,7 +70,8 @@ Las siete raíces de sección, desde `S01_AccesoVigilancia` hasta `S07_Laberinto
 | Licencia y procedencia del kit | `Data/AssetSources/LoafbrrAssets/BackroomsLikeAssetRe/README.txt` | Texto CC0 original conservado |
 | Mapa de organización | `Data/AssetSources/ORGANIZACION_ASSETS.md` | Rutas de origen y destino, criterios y comprobaciones |
 | Base de construcción | `ARQUITECTURA_MAESTRA.md` | Origen, escala de 10 px/m, límites y 14 uniones |
-| Seguimiento de obra | `ESTADO_ARQUITECTURA.md` | Siete secciones construidas, S08 siguiente |
+| Seguimiento de obra | `ESTADO_ARQUITECTURA.md` | Ocho secciones construidas, S09 siguiente |
+| Vestíbulo y filtración | `Prefabs/Arquitectura/S08_VestibuloFiltracion.prefab` y `Models/Arquitectura/S08_Remates.asset` | Dos salas, dos puertas, mampara con paso lateral y dos uniones medidas |
 | Laberinto E1–E3 | `Prefabs/Arquitectura/S07_LaberintoE1_E3.prefab` y `Models/Arquitectura/S07_Remates.asset` | Tres salas, tres puertas abiertas, seis escaleras y cinco uniones registradas |
 | Servicio y salas centrales | `Prefabs/Arquitectura/S06_ServicioSalasCentrales.prefab` y `Models/Arquitectura/S06_Remates.asset` | Vano hacia S02, cuatro recintos, cinco puertas abiertas con colisión y 19 focos |
 | Perímetro y sala mecánica | `Prefabs/Arquitectura/S05_PerimetroSalaMecanica.prefab` y `Models/Arquitectura/S05_Remates.asset` | Enlace confirmado con S02, escalera, acceso independiente, portón de dos hojas y salida |
@@ -113,6 +116,10 @@ La escena no se añadió a la lista de escenas de compilación ni al flujo de pr
 - Los paquetes, los ajustes de proyecto y los errores de compilación siguen afectando al proyecto común. La separación de recursos no equivale a aislamiento completo del motor.
 
 ## Verificaciones y evidencia
+
+### Construcción y pruebas de S08
+
+Se verificó que NivelAngelo era la única escena abierta y estaba guardada. Se cotejó la cenital con el plano y se revisaron doce vistas finales con la cámara de PlayerAngelo. Se midieron 6.226 puntos interiores, 171 puntos de juntas, las dos puertas y el paso lateral de la mampara. Tras ajustar las bisagras y el frente de techo, el jugador repitió en Play Mode 69/69 hitos y 245,78 m de ida y vuelta sin saltar. La escena guarda el prefab vinculado y las dependencias de Assets permanecen en Angelo. Las medidas, el barrido de giro y la posición del corte de S09 figuran en los documentos de arquitectura.
 
 ### Construcción y pruebas de S07
 
@@ -187,19 +194,18 @@ Se contrastó el prompt con AGENTS.md y ARQUITECTURA_MAESTRA.md. Se incorporaron
 
 ## Pendientes y limitaciones
 
-1. Construir S08 desde `U07_08_Vestibulo`, en (+56,30, −1,20, +18,90), hacia +X. El lado de S07 entrega un paso de 1,40 × 3,60 m. El recodo oriental de S07 mantiene una cota provisional de +0,20 m en el pictograma sin rótulo.
-2. S07–S10 siguen pendientes. El retorno oeste de S10 debe enlazar con la puerta B de S06 en (−6,70, 0,00, +8,40). Queda por definir dónde recupera cota el retorno superior. En S03 siguen por confirmar la cota de D (+0,60 m en la sala frente a +1,20 m en el pictograma) y el desnivel del fondo ciego noreste.
+1. Construir S09 desde `U08_09_Huida`, en (+67,00, −1,20, +32,50), hacia +Z. S08 entrega un paso de 3,80 × 3,60 m. El recodo oriental de S07 mantiene una cota provisional de +0,20 m en el pictograma sin rótulo.
+2. S09 y S10 siguen pendientes. El retorno oeste de S10 debe enlazar con la puerta B de S06 en (−6,70, 0,00, +8,40). Queda por definir dónde recupera cota el retorno superior. En S03 siguen por confirmar la cota de D (+0,60 m en la sala frente a +1,20 m en el pictograma) y el desnivel del fondo ciego noreste.
 3. Incorporar mobiliario, vigilancia, audio, interacciones y eventos en sus fases respectivas, incluida la reparación y activación del portón de S05. El paquete de decoración mantiene los modelos fuente, MTL y atlas en la misma carpeta.
 4. Probar las transiciones entre niveles cuando el equipo acuerde su integración.
 5. Al retomar S02, Git ya mostraba cambios en `Packages/manifest.json`, `Packages/packages-lock.json` y tres archivos de `ProjectSettings` (ProBuilder, Shader Graph y URP), además de los archivos nuevos del módulo.
 
-Siguiente paso: construir S08, vestíbulo y filtración, y comprobar el cruce desde E2 hasta el interior del vestíbulo.
+Siguiente paso: construir el pasillo de huida y el ala superior de S09.
 
 ## Historial reciente
 
 | Fecha local | Tarea | Resultado |
 | --- | --- | --- |
-| 2026-11-28 | Adaptar el prompt de construcción por secciones | Lectura obligatoria de ORGANIZACION_ASSETS.md, rutas actuales y continuidad documental; sin construcción ni cambios funcionales |
 | 2026-11-28 | Construir S01 y fijar el replanteo | Primera versión de acceso y vigilancia con 14 uniones reservadas |
 | 2026-11-28 | Elevar S01 y ampliar sus pasos | Muros de 4,80 m, gradas de 1,20 m, puerta de 2,17 × 3,60 m y vano al cruce de 5,12 m. Tránsito verificado en ambos sentidos |
 | 2026-11-28 | Actualizar el prompt de construcción | Muros altos, pasos proporcionados, gradas y continuidad con S01 incorporados al prompt |
@@ -209,5 +215,6 @@ Siguiente paso: construir S08, vestíbulo y filtración, y comprobar el cruce de
 | 2026-11-29 | Construir y verificar S05 | Unión con S02, seis gradas, sala mecánica y salida guardadas. Pruebas de ambas puertas y recorrido de ida y vuelta con PlayerAngelo |
 | 2026-11-29 | Construir y verificar S06 | Cuatro recintos guardados, cinco marcos medidos y enlace con S02 comprobado. PlayerAngelo recorrió las salas y ambos cortes futuros y regresó al cruce |
 | 2026-11-30 | Construir y verificar S07 | Tres salas, seis escaleras y tres puertas guardadas. Cuatro enlaces transitados y corte de S08 medido. Ida y vuelta de 715,84 m |
+| 2026-11-30 | Construir y verificar S08 | Vestíbulo y filtración enlazados con E2. Dos puertas, mampara y corte de S09 medidos. Ida y vuelta de 245,78 m |
 
 Actualizar este documento antes de cerrar cada prompt relacionado con el nivel. Mantener el estado consolidado y un máximo de diez entradas de historial; no acumular afirmaciones obsoletas ni verificaciones que no se hayan ejecutado.

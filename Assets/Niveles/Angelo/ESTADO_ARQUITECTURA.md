@@ -11,8 +11,8 @@
 | S05 | Construida y recorrida en ambos sentidos | Perímetro desde S02, seis gradas, puerta independiente, sala mecánica y portón hacia la salida |
 | S06 | Construida y recorrida en ambos sentidos | Servicio, Ocupante, recinto lateral y puesto del módulo. Conexión con S02 y puertas hacia S07 y S10 |
 | S07 | Construida y recorrida en ambos sentidos | E1–E3, tres entradas desde S02, paso desde el módulo y corte del vestíbulo. Cota provisional en el recodo oriental |
-| S08 | Próxima | Vestíbulo y filtración desde el corte medido de S07 |
-| S09 | Pendiente | Pasillo de huida y ala superior |
+| S08 | Construida y recorrida en ambos sentidos | Vestíbulo, filtración, dos puertas, mampara transversal y corte norte para S09 |
+| S09 | Próxima | Pasillo de huida y ala superior |
 | S10 | Pendiente | Paso estrecho, refugio y corredor oeste |
 
 ## S01 — Acceso y vigilancia
@@ -126,8 +126,21 @@ La escena contiene una instancia vinculada en `Arquitectura_Angelo/S07_Laberinto
 | Tránsito | Con el PlayerAngelo de la escena, W sintética, giros dirigidos y pasos de movimiento de 0,02 s se alcanzaron 193/193 hitos y se recorrieron 715,84 m en planta sin saltar. La ida y vuelta pasó por S02, el puesto de S06, E1, E2, E3, las seis escaleras, los dos fondos ciegos y el extremo de S08. El jugador terminó apoyado en S02. La prueba se repitió después del ajuste de UV. |
 | Guardado | La escena guardada, reabierta en previsualización, contiene una instancia vinculada y conserva la aparición de S01. Se verificaron 249 mallas con su collider, ocho materiales con shader compatible, 14 texturas, 42 focos y cero dependencias serializadas de Assets externas a Angelo. Al volver a edición, la consulta de consola devolvió cero errores y avisos. |
 
-El recodo oriental tiene un rellano provisional a +0,20 m porque su pictograma carece de cota. El lado S07 de `U07_08_Vestibulo` está terminado. El paso hacia el interior del vestíbulo se probará cuando exista S08.
+El recodo oriental tiene un rellano provisional a +0,20 m porque su pictograma carece de cota. El lado S07 de `U07_08_Vestibulo` está terminado. El tránsito a través del vestíbulo se confirmó durante la construcción de S08.
+
+## S08 — Vestíbulo y filtración
+
+La escena guarda una instancia vinculada en `Arquitectura_Angelo/S08_VestibuloFiltracion`. El prefab es `Prefabs/Arquitectura/S08_VestibuloFiltracion.prefab` y las mallas están en `Models/Arquitectura/S08_Remates.asset`. Se construyeron dos recintos a −1,20 m, dos umbrales rebajados, dos puertas abiertas y una mampara de cinco bastidores con un paso lateral hacia el fondo sur. La guía maestra recoge el replanteo, las cotas y las dimensiones libres.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Planta y primera persona | Se contrastó la cenital de Unity con el vestíbulo al oeste, la sala alargada, los chaflanes del sur, la mampara y el corte norte del plano. En Play Mode se revisaron doce vistas con la cámara de PlayerAngelo, los brazos y FOV de 60°, incluidas vistas de ambos marcos, las dos caras de la separación, la salida de huida y los extremos de la escalera de E2 en S07. |
+| Losas y cortes | 6.226 muestras interiores dieron un único suelo y una única losa de techo a las cotas previstas. Otras 171 comprobaron la junta con S07, el extremo hacia S09 y el cambio de techo en el acceso de huida. Las losas de S08 llegan hasta Z = +32,50 m. |
+| Cerramientos | Se verificaron ambas caras de los 42 paños y 288 puntos de papel y rodapié en 36 juntas. La diferencia máxima entre vértice y posición de encuentro fue inferior a 0,01 mm. Las dos testas del vano norte devolvieron impacto en Z = +32,50 m. Se comprobaron 60 impactos sobre el cierre oriental, a tres alturas. |
+| Puertas y mampara | Se desplazaron las bisagras 25 mm hacia el interior y se comprobó el volumen envolvente de hoja y pomo en 93 posiciones por puerta. Ninguna penetración superó 1 mm. Se midieron los dos marcos, los pomos y la franja transitable con la hoja abierta. Los cinco bastidores y el dintel lateral devolvieron impacto. El paso de la mampara mide 2,154 × 2,850 m. |
+| Recorrido | El PlayerAngelo de la escena caminó con W sintética, giros dirigidos y pasos de movimiento de 0,02 s. Descendió por la escalera de S07, entró en E2, cruzó ambos marcos de S08, visitó el fondo de la mampara y el corte norte y regresó por la escalera. En la repetición final alcanzó 69/69 hitos y recorrió 245,78 m sin saltar. Llegó apoyado al corte y al origen en S07. |
+| Persistencia y aislamiento | Se reabrió la escena guardada en previsualización. S08 tiene una instancia vinculada, 59 mallas locales y 63 elementos renderizados con colisión, con 58 MeshCollider y cinco BoxCollider. Se comprobaron nueve materiales compatibles, once texturas y doce focos. Las dependencias serializadas de Assets de la escena están dentro de Angelo. Se preservó la aparición de S01. La consola al salir de Play Mode se consultó sin borrar entradas. |
 
 ## Próxima sesión
 
-Construir **S08 — Vestíbulo y filtración** a partir de `U07_08_Vestibulo`, en (+56,30, −1,20, +18,90), hacia +X. Continuar suelo a −1,20 m y techo a +2,40 m en el corte de 1,40 m libres. Conservar la separación con el perímetro de S05 y reservar la conexión de huida a S09.
+Construir **S09 — Pasillo y ala superior** desde `U08_09_Huida`, en (+67,00, −1,20, +32,50), hacia +Z. Continuar el vano de 3,80 × 3,60 m, seguir el giro hacia el oeste y conservar la separación con S05. El lado S09 del corte y la transición de cota hacia el refugio de S10 siguen pendientes.
