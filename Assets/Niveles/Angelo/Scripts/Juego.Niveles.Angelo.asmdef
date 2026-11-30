@@ -1,0 +1,8 @@
+{
+  "name": "Juego.Niveles.Angelo",
+  "rootNamespace": "Juego.Niveles.Angelo",
+  "references": [
+    "Unity.InputSystem"
+  ],
+  "autoReferenced": false
+}
