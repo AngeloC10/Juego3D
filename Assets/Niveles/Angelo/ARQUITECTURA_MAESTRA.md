@@ -24,7 +24,7 @@ Se adoptaron **10 píxeles por metro**, tomando el píxel (410, 635) como origen
 
 ## Reservas de las secciones
 
-`Replanteo/Limites_XZ/Sxx` contiene dos vacíos, `Noroeste` y `Sureste`, a Y = 0 para lectura en planta. Son envolventes de coordinación que se solapan en trazados plegados. S01–S08 están construidas. Los límites de S03, S05, S06, S07 y S08 incluyen el espesor de sus cerramientos terminados.
+`Replanteo/Limites_XZ/Sxx` contiene dos vacíos, `Noroeste` y `Sureste`, a Y = 0 para lectura en planta. Son envolventes de coordinación que se solapan en trazados plegados. S01–S09 están construidas. Los límites de S03, S05, S06, S07, S08 y S09 incluyen el espesor de sus cerramientos terminados.
 
 | Sección | X mín. a máx. (m) | Z mín. a máx. (m) |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Se adoptaron **10 píxeles por metro**, tomando el píxel (410, 635) como origen
 | S06 | -22,50 a 18,30 | 3,00 a 32,80 |
 | S07 | 16,80 a 59,60 | 1,70 a 32,10 |
 | S08 | 56,30 a 80,30 | 6,80 a 32,60 |
-| S09 | -22,60 a 69,50 | 32,30 a 54,90 |
+| S09 | -24,80 a 69,20 | 32,50 a 55,00 |
 | S10 | -34,40 a -6,20 | 7,00 a 54,30 |
 
 ## Uniones entre sesiones
@@ -57,13 +57,13 @@ Cada vacío de `Replanteo/Uniones` señala el centro del paso. Su eje azul local
 | `U06_07_Modulo` | 16,80 | 0,00 | 20,20 | 90° | 1,40 | +2,85 al dintel | S06 y S07 conectadas y medidas |
 | `U06_10_B` | -6,70 | 0,00 | 8,40 | 270° | 1,40 | +2,85 al dintel | Medida por S06, pendiente el lado S10 |
 | `U07_08_Vestibulo` | 56,30 | -1,20 | 18,90 | 90° | 1,40 | +2,40 | S07 y S08 conectadas y medidas |
-| `U08_09_Huida` | 67,00 | -1,20 | 32,50 | 0° | 3,80 | +2,40 | Corte construido y medido por S08. S09 pendiente |
-| `U09_10_Estrecho` | -21,60 | 0,00 | 42,90 | 180° | 3,80 | Por definir | cota y plano de corte por comprobar |
+| `U08_09_Huida` | 67,00 | -1,20 | 32,50 | 0° | 3,80 | +2,40 | S08 y S09 conectadas y recorridas, 3,60 m libres |
+| `U09_10_Estrecho` | -21,60 | 0,00 | 42,90 | 180° | 3,80 | +4,80 | Lado S09 confirmado, pendiente el lado S10 |
 
 - En `U01_02_AccesoCruce`, los ejes de las paredes distan 5,42 m. El paso libre entre rodapiés es de **5,12 m**, desde Z = −2,21 hasta +2,91. El suelo está a 0,00 m y el techo a +3,60 m. Tanto el suelo como el techo de S01 terminan en el plano X = −6,20. S02 arranca en ese mismo plano y continúa hacia +X.
 - Las tres aberturas construidas en S02 `U02_07` corresponden a tres pasillos distintos. El ingreso al recinto mecánico por el perímetro y las transiciones internas entre E1, E2 y E3 se desarrollan dentro de sus propias secciones. Las salas vecinas que solo comparten un muro conservan esa separación.
 - El trazo coloreado del corredor oeste tiene una discrepancia de rótulo con el orden escrito. Se reserva recorrido oeste y refugio para S10, y el sector de servicio para S06. Su encuentro es B.
-- En el acceso plegado se leen −0,60 → 0,00 m y, junto a mantenimiento, −0,60 → +1,20 m. S03 desciende desde 0,00 hasta −0,60 m y llega horizontal al corte. S04 continúa ese rellano a −0,60 m y sube a +1,20 m tras el recodo. En el retorno superior, el pasillo de huida marca −1,20 m y el refugio 0,00 m. El plano no precisa dónde se recupera esa altura.
+- En el acceso plegado se leen −0,60 → 0,00 m y, junto a mantenimiento, −0,60 → +1,20 m. S03 desciende desde 0,00 hasta −0,60 m y llega horizontal al corte. S04 continúa ese rellano a −0,60 m y sube a +1,20 m tras el recodo. En el retorno superior, el pasillo de huida marca −1,20 m y el refugio 0,00 m. La escalera de S09 recupera esta altura al final de la recta, antes de girar hacia el ala superior.
 - La etiqueta de cota cubre parte del encuentro con servicio. Se conservó el vano de 2,40 × 4,80 m de S02 hacia servicio. La puerta de servicio se situó en B, en el muro oeste, donde el plano señala el encuentro con el retorno.
 
 ## Arquitectura construida y procedencia
@@ -165,7 +165,7 @@ La salida y la grada tienen cota en el plano. Se adoptó +1,20 m para el suelo d
 
 `Referencias` pertenece a la raíz de S05 y también contiene una copia local del marcador del encuentro con S02. Todas las posiciones de la tabla se expresan respecto a `Arquitectura_Angelo`. La escalera tiene seis contrahuellas de 0,20 m, huellas de 0,45 m y 2,70 m de desarrollo. Desde la cabecera quedan 1,77 m de tramo recto hasta el comienzo del chaflán interior. La bisagra del acceso está en (+71,541, +1,200, +41,196), la hoja abre 92° hacia la sala y el pomo queda a 1,14 m sobre el suelo. El portón de dos hojas está abierto. Cada hoja tiene un recorrido horizontal de 2,16 m hasta el cierre central a Z = +49,20 m.
 
-**Continuidad con los sectores futuros.** El cierre oriental de filtración sigue el perímetro de S05. Ambas circulaciones están separadas. S09 debe conservar también la independencia del corredor de huida a −1,20 m al pasar junto a la sala mecánica. El único paso de S05 a otra sección es el de S02.
+**Continuidad con los sectores futuros.** El cierre oriental de filtración sigue el perímetro de S05. Ambas circulaciones están separadas. S09 conserva la independencia del corredor de huida a −1,20 m junto a la sala mecánica. El único paso de S05 a otra sección es el de S02.
 
 **Recursos.** El prefab `Prefabs/Arquitectura/S05_PerimetroSalaMecanica.prefab` conserva referencias a los módulos LoafbrrAssets de losa, muro, escalera, marco y hoja. `Models/Arquitectura/S05_Remates.asset` agrupa 200 mallas y tres acabados del portón. Las losas y los paños a inglete mantienen el período de 3 m del revestimiento. El marco usa la malla de S03, la escalera usa la malla de seis peldaños de S01 y el portón incorpora jambas, hojas nervadas, soportes y carril superior. Se reutilizaron los cinco acabados de S01 y dos materiales del kit. Los 23 focos están en `Iluminacion_interior`. La envolvente terminada abarca X = +39,55 a +84,00 y Z = −1,60 a +59,35 m.
 
@@ -260,7 +260,7 @@ La instancia `Arquitectura_Angelo/S08_VestibuloFiltracion` ocupa el extremo orie
 | Referencia | Centro local (X, Y, Z) | Orientación y bordes libres | Estado |
 | --- | --- | --- | --- |
 | `U07_08_Vestibulo` | (+56,30, −1,20, +18,90) | +X, giro Y 90°. Z = +18,20 a +19,60. Paso de 1,400 × 3,600 m, techo a +2,40 m. | Ambas secciones medidas y recorridas. La primera puerta de S08 queda 0,95 m después del corte. |
-| `U08_09_Huida` | (+67,00, −1,20, +32,50) | +Z, giro Y 0°. X = +65,10 a +68,90. Paso de 3,800 × 3,600 m, techo a +2,40 m. | Confirmado por S08. S09 debe iniciar sus dos losas en Z = +32,50 y prolongar el paso hacia +Z antes de girar al oeste. |
+| `U08_09_Huida` | (+67,00, −1,20, +32,50) | +Z, giro Y 0°. X = +65,10 a +68,90. Paso de 3,800 × 3,600 m, techo a +2,40 m. | Confirmado por S08 y S09. Las dos losas coinciden en Z = +32,50. El pasillo sigue hacia +Z antes del giro al oeste. |
 
 **Puertas y separación interior.** Ambos marcos miran hacia +X, con giro Y de 90°. Miden 1,803 × 2,850 m entre caras acabadas. El dintel está a Y = +1,650 m. La hoja se guarda abierta a 92° hacia el recinto al que se entra. La franja recta libre, incluida la proyección del pomo, es de 1,689 m. El centro del pomo está a Y = −0,060 m, a 1,140 m sobre el suelo.
 
@@ -274,3 +274,25 @@ La franja tramada del plano se interpretó como una mampara metálica transversa
 **Cerramientos y recursos.** La envolvente exterior de los acabados en planta abarca de X = +56,300 a +80,290 y de Z = +6,800 a +32,540 m. Las losas tienen 0,25 m de espesor. Los 42 paños conservan el núcleo de 0,25 m, rodapiés de 0,125 m de alto y 0,30 m entre sus caras. En la boca norte, el frente superior enlaza los extremos a inglete y las dos testas terminan en el plano del corte.
 
 El prefab `Prefabs/Arquitectura/S08_VestibuloFiltracion.prefab` conserva instancias LoafbrrAssets de `BR_Floor_3x3`, `BR_Wall_B_3x3`, `BR_Wall_B_3x3_Door_A` y `Door_A_Grp`. Las 59 mallas locales de losas, paños, marcos, frente y mampara están en `Models/Arquitectura/S08_Remates.asset`. Los marcos parten de la puerta oeste de E3. Se reutilizaron los acabados de S01, el esmalte de S06, el metal de los herrajes del kit y los aceros grafito y lacado de S05. Las UV de moqueta, papel y cielo siguen el módulo de 3 m. Doce focos interiores iluminan los dos recintos.
+
+## Encaje de S09 — Pasillo y ala superior
+
+La raíz `Arquitectura_Angelo/S09_PasilloAlaSuperior` inicia en el corte norte de filtración, gira al oeste junto al cierre sur de la sala mecánica y asciende antes de entrar al ala superior. Los retranqueos, los salientes opuestos, el tabique angular exento y la vuelta alrededor del muro occidental siguen el contorno negro del plano. Los dos vanos exteriores y los pasos interiores quedan abiertos. El refugio y el estrechamiento posterior pertenecen a S10.
+
+| Espacio | Suelo absoluto | Techo absoluto | Altura libre |
+| --- | ---: | ---: | ---: |
+| Entrada y recta del pasillo de huida, al este de X = +38,00 | −1,20 m | +2,40 m | 3,60 m |
+| Rellano inferior entre X = +38,00 y +36,40 | −1,20 m | +4,80 m | 6,00 m |
+| Gradas, en sentido −X desde +36,40 hasta +34,60 | −1,20 a 0,00 m | +4,80 m | 5,80 a 4,80 m sobre las huellas |
+| Rellano superior, salas y recodo oeste | 0,00 m | +4,80 m | 4,80 m |
+
+**Desnivel y anchuras.** El plano rotula el pasillo a −1,20 m y el refugio a 0,00 m sin fijar el punto de ascenso. Se situaron las seis contrahuellas de 0,20 m en la recta anterior al giro. El centro del tramo está en X = +35,50 y Z = +36,065. Mide 1,80 m de desarrollo, con huellas de 0,30 m y 3,63 m libres entre rodapiés. El frente en X = +38,00 cierra el encuentro de los dos techos. El giro al ala mide 4,25 m en Z = +38,07 y el paso entre los dos tabiques centrales mide 3,35 m en X = +10,50. El acceso entre el saliente occidental y el muro sur tiene 4,60 m libres en X = −4,10.
+
+| Unión y objeto de referencia | Centro local (X, Y, Z) | Orientación y bordes libres | Suelo / techo / altura libre | Estado |
+| --- | --- | --- | --- | --- |
+| `Referencias/U08_09_Huida` | (+67,00, −1,20, +32,50) | +Z, giro Y 0°. X = +65,10 a +68,90 | −1,20 / +2,40 / 3,60 m | S08 y S09 enlazadas. Ancho de 3,80 m medido a ambos lados y tránsito comprobado. |
+| `Referencias/U09_10_Estrecho` | (−21,60, 0,00, +42,90) | −Z, giro Y 180°. X = −23,50 a −19,70 | 0,00 / +4,80 / 4,80 m | Lado S09 terminado y medido, con 3,80 m de ancho. S10 comenzará en este plano y resolverá el paso estrecho dentro de su sección. |
+
+Ambas referencias tienen sus homólogas en `Arquitectura_Angelo/Replanteo/Uniones`. S09 conserva el origen, la orientación y la escala generales. La envolvente terminada en planta va de X = −24,797 a +69,200 y de Z = +32,500 a +54,950. Los marcadores de límites redondean hacia fuera.
+
+**Recursos.** El prefab `Prefabs/Arquitectura/S09_PasilloAlaSuperior.prefab` contiene 120 instancias del kit con mallas ajustadas en `Models/Arquitectura/S09_Remates.asset`. Los paneles derivan de `Floor/BR_Floor_3x3` y `Wall/BR_Wall_B_3x3`. Las losas tienen 0,25 m de espesor. Los muros mantienen un núcleo de 0,25 m y rodapiés de 0,125 m de altura, con 0,30 m entre caras exteriores. El papel, la moqueta y el cielo acústico repiten cada 3 m. El tramo enlaza con `Stairs/Stair_1x2` y adapta la malla de seis peldaños de S01, procedente de `Stair_2x2`. Se reutilizan los cuatro acabados de S01 y `Surface_Concrete_C` en el intradós de las gradas. Veinticuatro focos acompañan los cambios de dirección y altura.

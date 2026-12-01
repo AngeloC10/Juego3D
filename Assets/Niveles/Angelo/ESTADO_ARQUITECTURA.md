@@ -12,8 +12,8 @@
 | S06 | Construida y recorrida en ambos sentidos | Servicio, Ocupante, recinto lateral y puesto del módulo. Conexión con S02 y puertas hacia S07 y S10 |
 | S07 | Construida y recorrida en ambos sentidos | E1–E3, tres entradas desde S02, paso desde el módulo y corte del vestíbulo. Cota provisional en el recodo oriental |
 | S08 | Construida y recorrida en ambos sentidos | Vestíbulo, filtración, dos puertas, mampara transversal y corte norte para S09 |
-| S09 | Próxima | Pasillo de huida y ala superior |
-| S10 | Pendiente | Paso estrecho, refugio y corredor oeste |
+| S09 | Construida y recorrida en ambos sentidos | Pasillo de huida, seis gradas, ala superior con tabiques y corte oeste |
+| S10 | Próxima | Paso estrecho, refugio y corredor oeste |
 
 ## S01 — Acceso y vigilancia
 
@@ -141,6 +141,18 @@ La escena guarda una instancia vinculada en `Arquitectura_Angelo/S08_VestibuloFi
 | Recorrido | El PlayerAngelo de la escena caminó con W sintética, giros dirigidos y pasos de movimiento de 0,02 s. Descendió por la escalera de S07, entró en E2, cruzó ambos marcos de S08, visitó el fondo de la mampara y el corte norte y regresó por la escalera. En la repetición final alcanzó 69/69 hitos y recorrió 245,78 m sin saltar. Llegó apoyado al corte y al origen en S07. |
 | Persistencia y aislamiento | Se reabrió la escena guardada en previsualización. S08 tiene una instancia vinculada, 59 mallas locales y 63 elementos renderizados con colisión, con 58 MeshCollider y cinco BoxCollider. Se comprobaron nueve materiales compatibles, once texturas y doce focos. Las dependencias serializadas de Assets de la escena están dentro de Angelo. Se preservó la aparición de S01. La consola al salir de Play Mode se consultó sin borrar entradas. |
 
+## S09 — Pasillo y ala superior
+
+Raíz `Arquitectura_Angelo/S09_PasilloAlaSuperior`, prefab `Prefabs/Arquitectura/S09_PasilloAlaSuperior.prefab` y mallas `Models/Arquitectura/S09_Remates.asset`. Desde filtración, el pasillo recorre el exterior de la sala mecánica, gana 1,20 m en seis gradas y enlaza las salas superiores hasta el corte oeste. Se construyeron 90 paños de perímetro, nueve piezas para cinco trazados de tabiques y un frente de techo. Las dos uniones se resuelven con vanos abiertos.
+
+| Comprobación | Resultado de la sesión |
+| --- | --- |
+| Planta y escala en primera persona | La cenital se cotejó con el plano para comprobar el codo de filtración, la recta, los entrantes del ala, los tabiques y la vuelta oeste. Se revisaron doce vistas de la cámara de PlayerAngelo a 60°, incluida la entrada desde S08, ambos extremos de las gradas, las salas y los dos sentidos del corte oeste. |
+| Suelos y techos | En 8.506 muestras interiores, los rayos encontraron una superficie de apoyo y un techo a la cota esperada. Se midieron por separado las seis huellas, los dos rellanos y las dos caras de la junta con S08. En el corte oeste ambas losas terminan en Z = +42,90. |
+| Muros y colisiones | Se comprobaron 1.632 caras verticales. En 92 juntas consecutivas el desfase horizontal máximo entre vértices fue inferior a 0,01 mm. Los 48 rayos hacia la mecánica, a tres alturas, dieron contra el cerramiento propio de S09. El paso interior entre tabiques mide 3,35 m. |
+| Recorrido | En Play Mode, PlayerMovementAngelo recibió W sintética y giros dirigidos con su CharacterController. Alcanzó 83/83 hitos y recorrió 303,06 m desde filtración al extremo oeste y de regreso por ambas caras del tramo de gradas, sin saltos. Llegó apoyado en los dos extremos. |
+| Guardado y referencias | Escena abierta inicialmente sin cambios pendientes. La previsualización de la escena guardada conservó el prefab vinculado, 120 renderizadores con su MeshCollider y referencias del kit, cinco materiales compatibles, doce texturas y 24 focos. Las dependencias de Assets de la escena pertenecen al módulo. La aparición permanece en S01. La consulta final de consola devolvió cero errores y advertencias. |
+
 ## Próxima sesión
 
-Construir **S09 — Pasillo y ala superior** desde `U08_09_Huida`, en (+67,00, −1,20, +32,50), hacia +Z. Continuar el vano de 3,80 × 3,60 m, seguir el giro hacia el oeste y conservar la separación con S05. El lado S09 del corte y la transición de cota hacia el refugio de S10 siguen pendientes.
+Construir **S10 — Paso estrecho y conexión oeste** desde `U09_10_Estrecho`, con suelo a 0,00 m y avance hacia −Z. Continuar desde el vano de 3,80 × 4,80 m, construir el paso estrecho y el refugio, y cerrar el retorno en la puerta B de S06, en (−6,70, 0,00, +8,40).
