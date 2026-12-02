@@ -1,8 +1,8 @@
 # Estado y contexto — Nivel de Angelo
 
-Última actualización: 2026-12-01 - America/Lima.
+Última actualización: 2026-12-02 - America/Lima.
 
-Última tarea: estimar el esfuerzo de ensanchar pasillos y elevar techos con Unity MCP. Sin cambios funcionales.
+Última tarea: duplicar el ancho y la altura libres del tramo piloto de S02.
 
 ## Objetivo del nivel
 
@@ -39,6 +39,8 @@ El nivel se construye por secciones a partir del plano S01–S10. Están guardad
 ## Estado actual
 
 El jugador aparece en (−31,50, 1,025, −11,80), frente a la puerta de S01. Tras vigilancia, las gradas llegan a un rellano de +1,20 m antes del cruce. La entrada, el vano de vigilancia y el paso al cruce miden 2,17 m, 5,68 m y 5,12 m de ancho libre. El paso hacia S02 tiene techo a +3,60 m. El cruce y el ramal B dan acceso a las cuatro salas de S03, con suelos a 0,00, +1,20, −1,20 y +0,60 m respectivamente y altura libre de 4,80 m en cada sala. Desde S03, S04 continúa a −0,60 m y asciende nueve gradas hasta el rellano y la sala de mantenimiento a +1,20 m. La sala tiene el techo a +6,00 m y 4,80 m libres. En S05, una escalera de seis contrahuellas de 0,20 m conecta el perímetro con el rellano superior, la sala mecánica y la salida a +1,20 m. Ambas salas tienen 4,80 m libres. El portón abierto ofrece un paso de 4,20 × 3,60 m. La escena conserva su contexto local y la luz direccional desactivada. Cada sección dispone de focos interiores propios.
+
+En S02, el tramo piloto oriental de X = +63,00 a +73,00 m tiene techo libre de 9,60 m. Sus 7,00 m centrales ofrecen 7,60 m de ancho libre. Dos chaflanes conectan el tramo con el pasillo original. El piloto está guardado en el prefab vinculado de S02.
 
 En S06, servicio, Ocupante, el recinto lateral y el puesto del módulo comparten suelo a 0,00 m y techo a +4,80 m. Se entra desde el cruce por un vano abierto de 2,40 × 4,80 m. Tres puertas comunican las salas entre sí. Otras dos dan al corte del retorno B y al laberinto E1–E3. Los cinco marcos tienen dintel a +2,85 m y hoja abierta. La posición de los accesos y sus anchuras terminadas figuran en la guía maestra.
 
@@ -83,7 +85,8 @@ Las diez raíces de sección, desde `S01_AccesoVigilancia` hasta `S10_PasoEstrec
 | Perímetro y sala mecánica | `Prefabs/Arquitectura/S05_PerimetroSalaMecanica.prefab` y `Models/Arquitectura/S05_Remates.asset` | Enlace confirmado con S02, escalera, acceso independiente, portón de dos hojas y salida |
 | Acceso y mantenimiento | `Prefabs/Arquitectura/S04_AccesoMantenimiento.prefab` y `Models/Arquitectura/S04_Remates.asset` | Unión confirmada con S03, una escalera, rellano, puerta abierta, sala terminal y nueve focos |
 | Laberinto inferior | `Prefabs/Arquitectura/S03_LaberintoInferior.prefab` y `Models/Arquitectura/S03_Remates.asset` | Cuatro salas, dos fondos ciegos, cinco puertas abiertas, seis tramos de gradas y 37 focos |
-| Cruce y pasillo principal | `Prefabs/Arquitectura/S02_CrucePasilloPrincipal.prefab` y `Models/Arquitectura/S02_Remates.asset` | Instancia vinculada, geometría con colisión, cuatro acabados de S01 y quince focos |
+| Cruce y pasillo principal | `Prefabs/Arquitectura/S02_CrucePasilloPrincipal.prefab` y `Models/Arquitectura/S02_Remates.asset` | Instancia vinculada, geometría con colisión, cuatro acabados de S01 y quince focos, con dos elevados en el piloto |
+| Remates del tramo piloto | `Models/Arquitectura/S02_TramoPiloto_Remates.asset` | 17 mallas derivadas de muros, suelo, techo y frentes |
 | Remates de S01 | `Models/Arquitectura/S01_Remates.asset` | Recortes de suelo y techo, ingletes, marco y cantos con colisión |
 | Acabados de S01 | `Materials/Arquitectura/S01_*.mat` | Cinco materiales URP locales para papel, moqueta, cielo, rodapiés y hoja blanca |
 
@@ -123,9 +126,9 @@ La escena no se añadió a la lista de escenas de compilación ni al flujo de pr
 
 ## Verificaciones y evidencia
 
-### Estimación de ampliación de pasillos y techos
+### Construcción y pruebas del tramo piloto de S02
 
-Se revisaron las cotas y uniones de S02 y S10 en la guía maestra. Se confirmó mediante Unity MCP que NivelAngelo era la escena activa y que el editor la marcaba sin cambios pendientes. La geometría no se volvió a medir y no se ejecutó Play Mode. Si se aprueba la ampliación, el siguiente paso es probar un tramo recto del pasillo principal de S02 con 3,80 m de ancho libre y 4,80 m de altura libre, y revisar el resultado desde la cámara del jugador antes de fijar las medidas para otros tramos.
+Se duplicaron el ancho y la altura del piloto, se prolongaron los frentes y se ajustaron sus dos focos. Se midieron 18 anchos y se hicieron 334 comprobaciones de suelo, techo y frentes. Se revisaron tres vistas a la altura de ojos del jugador. En Play Mode, PlayerAngelo recorrió 32,91 m de ida y vuelta con teclado sintético, alcanzó 6/6 hitos y cruzó ambos extremos dos veces. Mantuvo el apoyo en las 914 muestras de movimiento, incluidas las dos franjas laterales ampliadas.
 
 ### Construcción y pruebas de S10
 
@@ -218,14 +221,12 @@ Se contrastó el prompt con AGENTS.md y ARQUITECTURA_MAESTRA.md. Se incorporaron
 4. Probar las transiciones entre niveles cuando el equipo acuerde su integración.
 5. Al retomar S02, Git ya mostraba cambios en `Packages/manifest.json`, `Packages/packages-lock.json` y tres archivos de `ProjectSettings` (ProBuilder, Shader Graph y URP), además de los archivos nuevos del módulo.
 
-Siguiente paso recomendado: probar el recorrido integral de S01–S10 antes de iniciar el equipamiento.
+Siguiente paso recomendado: evaluar el piloto en primera persona antes de extender sus cotas. Queda pendiente el recorrido integral de S01–S10 antes del equipamiento.
 
 ## Historial reciente
 
 | Fecha local | Tarea | Resultado |
 | --- | --- | --- |
-| 2026-11-28 | Integrar y verificar S02 | Cruce y pasillo guardados, ocho uniones medidas y recorrido de ida y vuelta verificado |
-| 2026-11-29 | Cerrar la construcción de S03 | Laberinto A–D guardado y recorrido en ambos sentidos. Dos juntas con S02 verificadas y encuentro de S04 medido |
 | 2026-11-29 | Construir y verificar S04 | Acceso plegado y mantenimiento guardados. Junta con S03, nueve gradas, giro de puerta y recorrido de ida y vuelta comprobados |
 | 2026-11-29 | Construir y verificar S05 | Unión con S02, seis gradas, sala mecánica y salida guardadas. Pruebas de ambas puertas y recorrido de ida y vuelta con PlayerAngelo |
 | 2026-11-29 | Construir y verificar S06 | Cuatro recintos guardados, cinco marcos medidos y enlace con S02 comprobado. PlayerAngelo recorrió las salas y ambos cortes futuros y regresó al cruce |
@@ -234,5 +235,7 @@ Siguiente paso recomendado: probar el recorrido integral de S01–S10 antes de i
 | 2026-11-30 | Construir y verificar S09 | Unión con filtración, seis gradas y ala superior guardadas. Recorrido de ida y vuelta de 303,06 m y corte de S10 medido |
 | 2026-12-01 | Construir y verificar S10 | Refugio y retorno oeste unidos a S09 y S06. Paso de 1,65 m y recorrido de ida y vuelta de 193,86 m comprobados |
 | 2026-12-01 | Estimar cambios de escala | Se revisaron las cotas documentadas y la escena activa. Se propuso un tramo piloto en S02. Sin cambios funcionales |
+| 2026-12-02 | Construir y verificar el piloto de S02 | Tramo de 10,00 m, ancho central de 3,80 m, techo de 4,80 m y recorrido probado en ambos sentidos |
+| 2026-12-02 | Duplicar el ancho y la altura del piloto de S02 | Ancho central de 7,60 m y techo a 9,60 m. Tramo de 10,00 m recorrido en ambos sentidos |
 
 Actualizar este documento antes de cerrar cada prompt relacionado con el nivel. Mantener el estado consolidado y un máximo de diez entradas de historial; no acumular afirmaciones obsoletas ni verificaciones que no se hayan ejecutado.

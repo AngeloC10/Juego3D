@@ -1,11 +1,11 @@
 # Estado de arquitectura
 
-Última revisión del 1 de diciembre de 2026. Escena guardada en `Scenes/NivelAngelo.unity`. Las coordenadas y las reservas de encuentro están en `ARQUITECTURA_MAESTRA.md`.
+Última revisión del 2 de diciembre de 2026. Escena guardada en `Scenes/NivelAngelo.unity`. Las coordenadas y las reservas de encuentro están en `ARQUITECTURA_MAESTRA.md`.
 
 | Sección | Estado | Alcance |
 | --- | --- | --- |
 | S01 | Construida y comprobada | Entrada, vigilancia, sala de sillas, tabiques, dos gradas y abertura este |
-| S02 | Construida y comprobada | Cruce y pasillo principal, incluidos ambos rótulos S02 |
+| S02 | Construida y comprobada | Cruce, pasillo principal y tramo piloto de 7,60 m de ancho libre y 9,60 m de alto |
 | S03 | Construida y recorrida, con dos cotas interiores por confirmar | Salas A–D, dos accesos desde S02, dos fondos ciegos, seis tramos de gradas y enlace confirmado con S04 |
 | S04 | Construida y recorrida en ambos sentidos | Acceso plegado, nueve gradas, rellano, puerta y sala terminal de mantenimiento |
 | S05 | Construida y recorrida en ambos sentidos | Perímetro desde S02, seis gradas, puerta independiente, sala mecánica y portón hacia la salida |
@@ -52,6 +52,15 @@ Se integró el prefab local en `Arquitectura_Angelo/S02_CrucePasilloPrincipal` u
 | Muros y vanos | Los 69 paños devolvieron impacto físico. Los ocho vanos coincidieron con sus marcadores. Las tres salidas a S07 midieron 2,60 m, 3,00 m y 2,60 m de oeste a este. |
 | Tránsito en Play Mode | Una copia temporal del CharacterController y de PlayerMovementAngelo, con la configuración del jugador y entrada W sintética, recorrió la geometría real de la escena. Alcanzó 42/42 puntos de ida y vuelta, desde S01 por el cruce, los umbrales y el inicio del perímetro. Recorrió 227,72 m y terminó apoyada. La prueba se ejecutó por pasos de movimiento a 0,02 s. |
 | Recursos y persistencia | 147 mallas verificadas con collider y material, 588 asignaciones de textura base o normal y cero dependencias serializadas de Assets fuera del módulo. La escena guardada se reabrió en previsualización y contenía una sola instancia vinculada de S02. |
+
+### Tramo piloto oriental
+
+| Comprobación | Resultado |
+| --- | --- |
+| Geometría y colisión | 18 medidas de ancho y 334 comprobaciones de suelo, techo y frentes. El tramo central ofrece 7,60 m libres y el techo mide 9,60 m dentro del piloto. |
+| Revisión visual | Tres vistas de la ampliación renderizadas con el campo de visión de PlayerAngelo desde 1,82 m, mirando en ambos sentidos. Se revisaron el papel, los rodapiés, los chaflanes y los dos focos elevados. |
+| Recorrido en Play Mode | PlayerAngelo recorrió 32,91 m con W sintética, completó 6/6 hitos y cruzó ambos límites dos veces. Mantuvo apoyo en las 914 muestras de movimiento y recorrió ambos lados de la superficie ampliada. |
+| Persistencia | Se reabrió NivelAngelo desde disco. La instancia vinculada usa 17 mallas derivadas en 18 piezas con colisión. Los dos frentes comparten malla y las dependencias de Assets del prefab son locales. |
 
 ## S03 — Laberinto inferior A–D
 

@@ -88,9 +88,13 @@ Para editar esta sección, trabajar bajo `Arquitectura_Angelo/S01_AccesoVigilanc
 
 ## Encaje de S02
 
-La instancia vinculada `Arquitectura_Angelo/S02_CrucePasilloPrincipal` utiliza el prefab `Prefabs/Arquitectura/S02_CrucePasilloPrincipal.prefab`. Su suelo plano enlaza S01 en X = −6,20 con el perímetro de S05 en X = +79,40. Los 85,60 m corresponden a la extensión en X. El cruce se ensancha con esquinas achaflanadas. Su techo está a +4,80 m entre X = −5,75 y +6,70. El enlace occidental y el pasillo longitudinal tienen techo a +3,60 m. El pasillo mide 2,90 m libres en tramos rectos y termina con 2,80 m en el perímetro.
+La instancia vinculada `Arquitectura_Angelo/S02_CrucePasilloPrincipal` utiliza el prefab `Prefabs/Arquitectura/S02_CrucePasilloPrincipal.prefab`. Su suelo plano enlaza S01 en X = −6,20 con el perímetro de S05 en X = +79,40. Los 85,60 m corresponden a la extensión en X. El cruce se ensancha con esquinas achaflanadas. Su techo está a +4,80 m entre X = −5,75 y +6,70. El enlace occidental y el pasillo longitudinal tienen techo a +3,60 m, con la excepción del tramo piloto oriental. Fuera del piloto, el pasillo mide 2,90 m libres en tramos rectos y termina con 2,80 m en el perímetro.
 
-El prefab contiene 38 losas, 40 piezas de techo y dintel, 69 paños de muro y testas, y 15 luces. Conserva referencias a los prefabs del kit `BR_Floor_3x3` y `BR_Wall_B_3x3`. Sus mallas ajustadas están en `Models/Arquitectura/S02_Remates.asset`. Reutiliza los cuatro acabados de papel, rodapié, moqueta y cielo acústico de S01. Las siete salidas de S02 enlazan con dos accesos de S03, uno de S05, uno de S06 y los tres accesos independientes de S07.
+El prefab contiene 38 losas, 42 piezas de techo y dintel, 69 paños de muro y testas, y 15 luces. Conserva referencias a los prefabs del kit `BR_Floor_3x3` y `BR_Wall_B_3x3`. Sus mallas ajustadas están en `Models/Arquitectura/S02_Remates.asset` y las del piloto en `Models/Arquitectura/S02_TramoPiloto_Remates.asset`. Reutiliza los cuatro acabados de papel, rodapié, moqueta y cielo acústico de S01. Las siete salidas de S02 enlazan con dos accesos de S03, uno de S05, uno de S06 y los tres accesos independientes de S07.
+
+### Tramo piloto de S02
+
+El tramo va de X = +63,00 a +73,00 m, al este del último ramal a S07. El eje permanece en Z = +0,20 m y el suelo en Y = 0,00 m. Entre X = +64,50 y +71,50 m hay 7,60 m de ancho libre entre rodapiés. Cada chaflán de 1,50 m conecta con los 2,90 m originales. El intradós queda a +9,60 m dentro de los 10,00 m del piloto. Dos frentes de papel pintado cierran los cambios de altura a +3,60 m. Se ajustaron doce paños, dos losas y dos techos mediante mallas derivadas. Los frentes comparten una malla de 6,00 m de altura. Los focos 12 y 13 están a Y = +9,42 m, en X = +65,70 y +70,30 m. Los encuentros con otras secciones conservan sus cotas.
 
 ## Encaje de S03 — Laberinto inferior A–D
 
