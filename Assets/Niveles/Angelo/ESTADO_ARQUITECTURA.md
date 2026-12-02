@@ -1,6 +1,6 @@
 # Estado de arquitectura
 
-Última revisión del 30 de noviembre de 2026. Escena guardada en `Scenes/NivelAngelo.unity`. Las coordenadas y las reservas de encuentro están en `ARQUITECTURA_MAESTRA.md`.
+Última revisión del 1 de diciembre de 2026. Escena guardada en `Scenes/NivelAngelo.unity`. Las coordenadas y las reservas de encuentro están en `ARQUITECTURA_MAESTRA.md`.
 
 | Sección | Estado | Alcance |
 | --- | --- | --- |
@@ -13,7 +13,7 @@
 | S07 | Construida y recorrida en ambos sentidos | E1–E3, tres entradas desde S02, paso desde el módulo y corte del vestíbulo. Cota provisional en el recodo oriental |
 | S08 | Construida y recorrida en ambos sentidos | Vestíbulo, filtración, dos puertas, mampara transversal y corte norte para S09 |
 | S09 | Construida y recorrida en ambos sentidos | Pasillo de huida, seis gradas, ala superior con tabiques y corte oeste |
-| S10 | Próxima | Paso estrecho, refugio y corredor oeste |
+| S10 | Construida y recorrida en ambos sentidos | Refugio, paso de 1,65 m y corredor oeste enlazado con la puerta B de servicio |
 
 ## S01 — Acceso y vigilancia
 
@@ -111,7 +111,7 @@ Se guardó una instancia vinculada de `Prefabs/Arquitectura/S06_ServicioSalasCen
 | Persistencia y recursos | La escena guardada se reabrió en previsualización. Conserva el punto de aparición de S01 y una sola instancia vinculada de S06. Se comprobaron 75 mallas con su collider, siete materiales compatibles, once texturas locales y 19 focos. Las dependencias serializadas de Assets de la escena permanecen dentro de Angelo. |
 | Consola y alcance | Al regresar a edición, la consulta de consola devolvió cero errores y avisos. Git mostraba desde el inicio cambios en los dos archivos de paquetes y en tres ajustes de proyecto. Se conservó ese trabajo previo. |
 
-El encuentro con S02 está confirmado en ambos sentidos. Los extremos B y módulo tienen suelo y marco terminados por S06. El tránsito del módulo a S07 se comprobó el 30 de noviembre. El retorno desde B corresponde a S10. La restricción de la manguera en B y los eventos del Ocupante corresponden a la fase jugable.
+El encuentro con S02 está confirmado en ambos sentidos. Los extremos B y módulo tienen suelo y marco terminados por S06. El tránsito del módulo a S07 se comprobó el 30 de noviembre. El retorno desde B se comprobó en la sesión de S10. La restricción de la manguera en B y los eventos del Ocupante corresponden a la fase jugable.
 
 ## S07 - Laberinto E1–E3
 
@@ -153,6 +153,19 @@ Raíz `Arquitectura_Angelo/S09_PasilloAlaSuperior`, prefab `Prefabs/Arquitectura
 | Recorrido | En Play Mode, PlayerMovementAngelo recibió W sintética y giros dirigidos con su CharacterController. Alcanzó 83/83 hitos y recorrió 303,06 m desde filtración al extremo oeste y de regreso por ambas caras del tramo de gradas, sin saltos. Llegó apoyado en los dos extremos. |
 | Guardado y referencias | Escena abierta inicialmente sin cambios pendientes. La previsualización de la escena guardada conservó el prefab vinculado, 120 renderizadores con su MeshCollider y referencias del kit, cinco materiales compatibles, doce texturas y 24 focos. Las dependencias de Assets de la escena pertenecen al módulo. La aparición permanece en S01. La consulta final de consola devolvió cero errores y advertencias. |
 
+## S10 — Paso estrecho y conexión oeste
+
+Raíz de escena `Arquitectura_Angelo/S10_PasoEstrechoConexionOeste`. El prefab `Prefabs/Arquitectura/S10_PasoEstrechoConexionOeste.prefab` y las mallas `Models/Arquitectura/S10_Remates.asset` forman el refugio, el tabique de entrada, el paso entre paredes y el corredor hasta B. Ambas uniones están confirmadas. La guía maestra registra sus bordes terminados, los marcadores y las cotas absolutas.
+
+| Comprobación | Resultado de la sesión |
+| --- | --- |
+| Planta y cámara | Se cotejó una cenital de Unity con el plano. Coinciden el contorno noroeste del refugio, el tabique acodado, la boca sur, los quiebros del corredor y la llegada a B. Se inspeccionaron nueve vistas finales en Play Mode con la cámara de PlayerAngelo a 60°, incluidos el refugio y ambos sentidos del estrechamiento y de B. Se ajustaron dos focos para suavizar los puntos de luz sobre los muros próximos. |
+| Superficies y uniones | 4.327 muestras interiores y 124 a ambos lados de las dos juntas confirmaron un único suelo y una única losa de techo a la cota prevista. Se midieron los 3,800 m de S09, los 1,650 m del paso interior y los 1,400 m entre jambas en B. |
+| Remates y colisiones | 592 triángulos verticales de los 36 paños y dos frentes respondieron al impacto. En 33 encuentros se compararon 256 vértices de testas consecutivas, con diferencia máxima inferior a 0,001 mm. Se retiraron dos caras de canto coincidentes con los frentes de techo. En la comprobación final, los 138 rayos encontraron un solo frente en el plano esperado. |
+| Puerta B | Se midieron 2,850 m al dintel, 1,140 m al eje del pomo y 1,273 m de franja recta con la hoja abierta. Las cajas orientadas de hoja y pomo se comprobaron contra el entorno de S06 y S10 en 93 posiciones de 0° a 92°, sin penetración detectada. |
+| Recorrido | Con W sintética y giros dirigidos, PlayerMovementAngelo movió al jugador de la escena en pasos de 0,02 s. Alcanzó 71/71 hitos y recorrió 193,86 m desde S09, por el refugio y el corredor, hasta el interior de servicio y de vuelta. Se comprobó apoyo en ambos extremos. El recorrido se repitió después de corregir los cantos. |
+| Guardado y alcance | La previsualización de la escena guardada confirmó una única instancia vinculada, 48 mallas con sus MeshCollider, cuatro materiales con shaders compatibles, nueve texturas y 15 focos. Las dependencias de Assets de escena y prefab pertenecen a Angelo. El jugador conserva la aparición de S01. La consola consultada al volver a edición devolvió cero errores y advertencias. |
+
 ## Próxima sesión
 
-Construir **S10 — Paso estrecho y conexión oeste** desde `U09_10_Estrecho`, con suelo a 0,00 m y avance hacia −Z. Continuar desde el vano de 3,80 × 4,80 m, construir el paso estrecho y el refugio, y cerrar el retorno en la puerta B de S06, en (−6,70, 0,00, +8,40).
+Las diez secciones arquitectónicas están construidas. S10 cierra el circuito S09–S10–S06. Queda para una sesión posterior el recorrido integral del nivel. Siguen pendientes de confirmación dos cotas interiores de S03 y una de S07, descritas en sus apartados.

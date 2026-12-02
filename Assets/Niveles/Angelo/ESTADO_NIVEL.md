@@ -1,8 +1,8 @@
 # Estado y contexto — Nivel de Angelo
 
-Última actualización: 2026-11-30 - America/Lima.
+Última actualización: 2026-12-01 - America/Lima.
 
-Última tarea: construir S09 y verificar el recorrido entre filtración, las gradas, el ala superior y el corte de S10.
+Última tarea: estimar el esfuerzo de ensanchar pasillos y elevar techos con Unity MCP. Sin cambios funcionales.
 
 ## Objetivo del nivel
 
@@ -10,7 +10,7 @@ Desarrollar un nivel propio, jugable y con acabado profesional dentro de un jueg
 
 Carpeta de trabajo: `Assets/Niveles/Angelo/`.
 
-El nivel se construye por secciones a partir del plano S01–S10. Están guardadas S01–S09. El laberinto E1–E3 comunica el pasillo principal y el puesto del módulo con el vestíbulo y filtración. Desde el cruce se puede seguir el pasillo principal, bajar al laberinto A–D o entrar por el norte a servicio y Ocupante. El laberinto inferior permite regresar por el ramal B o llegar por el pasillo plegado a mantenimiento. Desde el extremo este del pasillo principal se alcanza la salida por el perímetro y la sala mecánica. La guía `ARQUITECTURA_MAESTRA.md` contiene la escala, las cotas y las uniones. `ESTADO_ARQUITECTURA.md` registra las pruebas y los encuentros pendientes.
+El nivel se construye por secciones a partir del plano S01–S10. Están guardadas S01–S10. El retorno oeste enlaza el ala superior con servicio a través del refugio. El laberinto E1–E3 comunica el pasillo principal y el puesto del módulo con el vestíbulo y filtración. Desde el cruce se puede seguir el pasillo principal, bajar al laberinto A–D o entrar por el norte a servicio y Ocupante. El laberinto inferior permite regresar por el ramal B o llegar por el pasillo plegado a mantenimiento. Desde el extremo este del pasillo principal se alcanza la salida por el perímetro y la sala mecánica. La guía `ARQUITECTURA_MAESTRA.md` contiene la escala, las cotas y las uniones. `ESTADO_ARQUITECTURA.md` registra las pruebas y los encuentros pendientes.
 
 ## Método de trabajo acordado
 
@@ -46,13 +46,15 @@ En S07, E1 queda a +0,60 m, E2 a −1,20 m y E3 a +1,20 m. Cada sala tiene 4,80 
 
 En S08, el vestíbulo y filtración comparten suelo a −1,20 m y techo a +3,60 m. Dos puertas abiertas enlazan los recintos con E2. Una mampara separa la zona sur, accesible por el lado oeste. El corte norte hacia S09 ofrece 3,80 × 3,60 m.
 
-En S09, la recta de huida conserva el suelo a −1,20 m. Seis gradas recuperan la cota 0,00 m antes de las salas superiores, que tienen 4,80 m de altura libre. El recodo occidental deja preparado el encuentro con S10.
+En S09, la recta de huida conserva el suelo a −1,20 m. Seis gradas recuperan la cota 0,00 m antes de las salas superiores, que tienen 4,80 m de altura libre. El recodo occidental comunica con el refugio de S10.
 
-Las nueve raíces de sección, desde `S01_AccesoVigilancia` hasta `S09_PasilloAlaSuperior`, son hijas de `Arquitectura_Angelo`. El replanteo de los diez sectores está en `Arquitectura_Angelo/Replanteo`.
+En S10, el refugio tiene 4,80 m de altura libre y el paso entre paredes mide 1,65 × 3,60 m. El corredor oeste mantiene el suelo a 0,00 m y llega a la puerta B existente, de 1,40 × 2,85 m entre jambas y dintel. Con la hoja abierta quedan 1,273 m libres en línea recta.
+
+Las diez raíces de sección, desde `S01_AccesoVigilancia` hasta `S10_PasoEstrechoConexionOeste`, son hijas de `Arquitectura_Angelo`. El replanteo de los diez sectores está en `Arquitectura_Angelo/Replanteo`.
 
 | Recurso | Ruta relativa a la carpeta de Angelo | Estado |
 | --- | --- | --- |
-| Escena | `Scenes/NivelAngelo.unity` | S01–S09 guardadas y probadas en Play Mode |
+| Escena | `Scenes/NivelAngelo.unity` | S01–S10 guardadas y probadas por secciones en Play Mode |
 | Jugador | `Prefabs/PlayerAngelo.prefab` | Prefab regular independiente, no variante del jugador original |
 | Movimiento | `Scripts/PlayerMovementAngelo.cs` | Copia local adaptada para eliminar referencias al sistema de interacción original |
 | Cámara | `Scripts/CamaraAngelo.cs` | Copia local sin componente de videograbadora |
@@ -72,7 +74,8 @@ Las nueve raíces de sección, desde `S01_AccesoVigilancia` hasta `S09_PasilloAl
 | Licencia y procedencia del kit | `Data/AssetSources/LoafbrrAssets/BackroomsLikeAssetRe/README.txt` | Texto CC0 original conservado |
 | Mapa de organización | `Data/AssetSources/ORGANIZACION_ASSETS.md` | Rutas de origen y destino, criterios y comprobaciones |
 | Base de construcción | `ARQUITECTURA_MAESTRA.md` | Origen, escala de 10 px/m, límites y 14 uniones |
-| Seguimiento de obra | `ESTADO_ARQUITECTURA.md` | Nueve secciones construidas, S10 siguiente |
+| Seguimiento de obra | `ESTADO_ARQUITECTURA.md` | Diez secciones construidas y sus uniones comprobadas |
+| Paso estrecho y conexión oeste | `Prefabs/Arquitectura/S10_PasoEstrechoConexionOeste.prefab` y `Models/Arquitectura/S10_Remates.asset` | Refugio, corredor y retorno a servicio. Dos uniones medidas y transitadas |
 | Pasillo y ala superior | `Prefabs/Arquitectura/S09_PasilloAlaSuperior.prefab` y `Models/Arquitectura/S09_Remates.asset` | Pasillo bajo, seis gradas, salas con tabiques y dos uniones medidas |
 | Vestíbulo y filtración | `Prefabs/Arquitectura/S08_VestibuloFiltracion.prefab` y `Models/Arquitectura/S08_Remates.asset` | Dos salas, dos puertas, mampara con paso lateral y dos uniones medidas |
 | Laberinto E1–E3 | `Prefabs/Arquitectura/S07_LaberintoE1_E3.prefab` y `Models/Arquitectura/S07_Remates.asset` | Tres salas, tres puertas abiertas, seis escaleras y cinco uniones registradas |
@@ -84,7 +87,7 @@ Las nueve raíces de sección, desde `S01_AccesoVigilancia` hasta `S09_PasilloAl
 | Remates de S01 | `Models/Arquitectura/S01_Remates.asset` | Recortes de suelo y techo, ingletes, marco y cantos con colisión |
 | Acabados de S01 | `Materials/Arquitectura/S01_*.mat` | Cinco materiales URP locales para papel, moqueta, cielo, rodapiés y hoja blanca |
 
-Objetos raíz guardados en la escena: `PlayerAngelo`, `Directional Light`, `Contexto Nivel Angelo` y `Arquitectura_Angelo`. Las cámaras y los brazos forman parte de la jerarquía del jugador; los brazos se separan de su padre durante la ejecución para evitar deformaciones por escala.
+Objetos raíz guardados en la escena: `PlayerAngelo`, `Directional Light`, `Contexto Nivel Angelo`, `Arquitectura_Angelo`, `backrooms_liblary_entity` y `crying_head`. Las dos últimas raíces ya estaban guardadas al comenzar S10. Las cámaras y los brazos forman parte de la jerarquía del jugador; los brazos se separan de su padre durante la ejecución para evitar deformaciones por escala.
 
 La cámara principal y la cámara de brazos conservan FOV 60. La cámara de brazos utiliza el layer existente 9 y se integra como Overlay en el stack de la cámara principal. No se creó ni modificó ningún layer del proyecto. El postprocesado de ambas cámaras está desactivado.
 
@@ -119,6 +122,14 @@ La escena no se añadió a la lista de escenas de compilación ni al flujo de pr
 - Los paquetes, los ajustes de proyecto y los errores de compilación siguen afectando al proyecto común. La separación de recursos no equivale a aislamiento completo del motor.
 
 ## Verificaciones y evidencia
+
+### Estimación de ampliación de pasillos y techos
+
+Se revisaron las cotas y uniones de S02 y S10 en la guía maestra. Se confirmó mediante Unity MCP que NivelAngelo era la escena activa y que el editor la marcaba sin cambios pendientes. La geometría no se volvió a medir y no se ejecutó Play Mode. Si se aprueba la ampliación, el siguiente paso es probar un tramo recto del pasillo principal de S02 con 3,80 m de ancho libre y 4,80 m de altura libre, y revisar el resultado desde la cámara del jugador antes de fijar las medidas para otros tramos.
+
+### Construcción y pruebas de S10
+
+Se comparó la cenital con el plano y se revisaron nueve vistas finales de la cámara de PlayerAngelo. En Play Mode, el jugador recorrió 193,86 m y alcanzó 71/71 hitos de S09 a servicio y de regreso por la puerta B, sin saltos. Se comprobaron las dos juntas, 4.327 muestras interiores de suelo y techo, las colisiones y el giro de B. Después de corregir dos cantos de techo se repitió el recorrido. La previsualización de la escena guardada confirmó una instancia vinculada con 48 mallas y sus colliders. Al comenzar, la escena ya difería de Git y había materiales de Testigo sin seguimiento. La comparación con la escena de disco previa a S10 conservó esos objetos y el jugador. Los resultados detallados se encuentran en `ESTADO_ARQUITECTURA.md`.
 
 ### Construcción y pruebas de S09
 
@@ -201,20 +212,18 @@ Se contrastó el prompt con AGENTS.md y ARQUITECTURA_MAESTRA.md. Se incorporaron
 
 ## Pendientes y limitaciones
 
-1. Construir S10 desde `U09_10_Estrecho`, en (−21,60, 0,00, +42,90), hacia −Z. El corte de S09 mide 3,80 × 4,80 m. El refugio y el corredor oeste deben enlazar con la puerta B de S06 en (−6,70, 0,00, +8,40).
+1. Hacer una prueba integral del recorrido entre las diez secciones. Las pruebas actuales cubren cada sección y sus conexiones.
 2. El recodo oriental de S07 mantiene una cota provisional de +0,20 m en el pictograma sin rótulo. En S03 siguen por confirmar la cota de D (+0,60 m en la sala frente a +1,20 m en el pictograma) y el desnivel del fondo ciego noreste.
 3. Incorporar mobiliario, vigilancia, audio, interacciones y eventos en sus fases respectivas, incluida la reparación y activación del portón de S05. El paquete de decoración mantiene los modelos fuente, MTL y atlas en la misma carpeta.
 4. Probar las transiciones entre niveles cuando el equipo acuerde su integración.
 5. Al retomar S02, Git ya mostraba cambios en `Packages/manifest.json`, `Packages/packages-lock.json` y tres archivos de `ProjectSettings` (ProBuilder, Shader Graph y URP), además de los archivos nuevos del módulo.
 
-Siguiente paso: construir el paso estrecho, el refugio y el retorno oeste de S10.
+Siguiente paso recomendado: probar el recorrido integral de S01–S10 antes de iniciar el equipamiento.
 
 ## Historial reciente
 
 | Fecha local | Tarea | Resultado |
 | --- | --- | --- |
-| 2026-11-28 | Elevar S01 y ampliar sus pasos | Muros de 4,80 m, gradas de 1,20 m, puerta de 2,17 × 3,60 m y vano al cruce de 5,12 m. Tránsito verificado en ambos sentidos |
-| 2026-11-28 | Actualizar el prompt de construcción | Muros altos, pasos proporcionados, gradas y continuidad con S01 incorporados al prompt |
 | 2026-11-28 | Integrar y verificar S02 | Cruce y pasillo guardados, ocho uniones medidas y recorrido de ida y vuelta verificado |
 | 2026-11-29 | Cerrar la construcción de S03 | Laberinto A–D guardado y recorrido en ambos sentidos. Dos juntas con S02 verificadas y encuentro de S04 medido |
 | 2026-11-29 | Construir y verificar S04 | Acceso plegado y mantenimiento guardados. Junta con S03, nueve gradas, giro de puerta y recorrido de ida y vuelta comprobados |
@@ -223,5 +232,7 @@ Siguiente paso: construir el paso estrecho, el refugio y el retorno oeste de S10
 | 2026-11-30 | Construir y verificar S07 | Tres salas, seis escaleras y tres puertas guardadas. Cuatro enlaces transitados y corte de S08 medido. Ida y vuelta de 715,84 m |
 | 2026-11-30 | Construir y verificar S08 | Vestíbulo y filtración enlazados con E2. Dos puertas, mampara y corte de S09 medidos. Ida y vuelta de 245,78 m |
 | 2026-11-30 | Construir y verificar S09 | Unión con filtración, seis gradas y ala superior guardadas. Recorrido de ida y vuelta de 303,06 m y corte de S10 medido |
+| 2026-12-01 | Construir y verificar S10 | Refugio y retorno oeste unidos a S09 y S06. Paso de 1,65 m y recorrido de ida y vuelta de 193,86 m comprobados |
+| 2026-12-01 | Estimar cambios de escala | Se revisaron las cotas documentadas y la escena activa. Se propuso un tramo piloto en S02. Sin cambios funcionales |
 
 Actualizar este documento antes de cerrar cada prompt relacionado con el nivel. Mantener el estado consolidado y un máximo de diez entradas de historial; no acumular afirmaciones obsoletas ni verificaciones que no se hayan ejecutado.
