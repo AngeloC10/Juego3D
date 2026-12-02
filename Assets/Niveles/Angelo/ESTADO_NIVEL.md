@@ -2,7 +2,7 @@
 
 Última actualización: 2026-12-02 - America/Lima.
 
-Última tarea: duplicar el ancho y la altura libres del tramo piloto de S02.
+Última tarea: implementar y verificar la progresión básica desde la puerta blanca hasta la salida de S05.
 
 ## Objetivo del nivel
 
@@ -20,7 +20,7 @@ El nivel se construye por secciones a partir del plano S01–S10. Están guardad
 - Conservar las fuentes, sus `.meta` y su procedencia. Crear derivados locales cuando se requieran ajustes que puedan alterar el recurso original.
 - Aplicar los criterios de aceptación de `AGENTS.md`: jugabilidad, composición, iluminación, movimiento, interacción, audio, código, rendimiento, aislamiento y presentación, según la tarea.
 - Un blockout puede servir como paso de trabajo o entrega expresamente solicitada; no debe presentarse como el acabado final de un nivel profesional.
-- Registrar aquí los recursos principales que se utilicen y su función a medida que se desarrollen las tareas. Los recursos del jugador y los dos paquetes de escenario se identifican abajo. S01 utiliza el kit de arquitectura y conserva las salas libres para su equipamiento.
+- Registrar aquí los recursos principales que se utilicen y su función a medida que se desarrollen las tareas. S01 combina el kit de arquitectura con los equipos de vigilancia colocados en la escena.
 
 ## Entorno comprobado
 
@@ -38,11 +38,13 @@ El nivel se construye por secciones a partir del plano S01–S10. Están guardad
 
 ## Estado actual
 
-El jugador aparece en (−31,50, 1,025, −11,80), frente a la puerta de S01. Tras vigilancia, las gradas llegan a un rellano de +1,20 m antes del cruce. La entrada, el vano de vigilancia y el paso al cruce miden 2,17 m, 5,68 m y 5,12 m de ancho libre. El paso hacia S02 tiene techo a +3,60 m. El cruce y el ramal B dan acceso a las cuatro salas de S03, con suelos a 0,00, +1,20, −1,20 y +0,60 m respectivamente y altura libre de 4,80 m en cada sala. Desde S03, S04 continúa a −0,60 m y asciende nueve gradas hasta el rellano y la sala de mantenimiento a +1,20 m. La sala tiene el techo a +6,00 m y 4,80 m libres. En S05, una escalera de seis contrahuellas de 0,20 m conecta el perímetro con el rellano superior, la sala mecánica y la salida a +1,20 m. Ambas salas tienen 4,80 m libres. El portón abierto ofrece un paso de 4,20 × 3,60 m. La escena conserva su contexto local y la luz direccional desactivada. Cada sección dispone de focos interiores propios.
+El jugador aparece en (−50,26, 1,025, −17,17), frente a la puerta blanca cerrada de S01. La escena abierta ya tenía aplicada una escala (1,60, 1,40, 1,70) en `Arquitectura_Angelo` y la maquinaria estaba colocada. El guardado de la progresión conserva esa disposición. Las cotas arquitectónicas de referencia corresponden a los prefabs y al replanteo antes de la escala de la raíz.
+
+Tras vigilancia, las dos gradas llevan al cruce de S02. El ramal B conecta con el laberinto inferior y el acceso a mantenimiento de S04. En el extremo oriental del pasillo principal, el perímetro conduce por la escalera a la sala mecánica de S05. La escena conserva el contexto local, la luz direccional desactivada y los focos interiores de cada sección.
 
 En S02, el tramo piloto oriental de X = +63,00 a +73,00 m tiene techo libre de 9,60 m. Sus 7,00 m centrales ofrecen 7,60 m de ancho libre. Dos chaflanes conectan el tramo con el pasillo original. El piloto está guardado en el prefab vinculado de S02.
 
-En S06, servicio, Ocupante, el recinto lateral y el puesto del módulo comparten suelo a 0,00 m y techo a +4,80 m. Se entra desde el cruce por un vano abierto de 2,40 × 4,80 m. Tres puertas comunican las salas entre sí. Otras dos dan al corte del retorno B y al laberinto E1–E3. Los cinco marcos tienen dintel a +2,85 m y hoja abierta. La posición de los accesos y sus anchuras terminadas figuran en la guía maestra.
+En S06, servicio, Ocupante, el recinto lateral y el puesto arquitectónico del módulo comparten suelo a 0,00 m. Las puertas `Servicio_Ocupante` y `Ocupante_Modulo` quedan cerradas al iniciar y comparten el bloqueo de servicio. El módulo se recoge en el recinto lateral, delante del supercomputador que el usuario colocó allí.
 
 En S07, E1 queda a +0,60 m, E2 a −1,20 m y E3 a +1,20 m. Cada sala tiene 4,80 m libres. Seis escaleras conectan las galerías con las salas. El enlace con S08 se recorre a −1,20 m y mide 1,40 × 3,60 m.
 
@@ -54,9 +56,22 @@ En S10, el refugio tiene 4,80 m de altura libre y el paso entre paredes mide 1,6
 
 Las diez raíces de sección, desde `S01_AccesoVigilancia` hasta `S10_PasoEstrechoConexionOeste`, son hijas de `Arquitectura_Angelo`. El replanteo de los diez sectores está en `Arquitectura_Angelo/Replanteo`.
 
+### Progresión básica
+
+1. Mirar un punto de interacción y pulsar **E** para abrir la puerta blanca, consultar equipos o recoger piezas. La terminal de S01 muestra cuatro cámaras en vivo con una sola cámara activa. Cambiar vista con **E** o las flechas y salir con **Q** o **Esc**.
+2. Probar el portón en la consola de S05. Las hojas hacen un intento corto, vuelven a cerrar y la interfaz indica las conexiones pendientes.
+3. Recoger la manguera en S04 y el cartucho en S08 en cualquier orden. En S08, accionar el paro para abrir la cubierta antes de retirar el cartucho.
+4. Abrir el acceso de servicio con las primeras dos piezas y recoger el módulo en el recinto lateral de S06. En la consola de S05, instalar las tres piezas en las conexiones **AIRE**, **FILTRO** y **CONTROL**.
+5. Activar el compresor, cruzar el portón y accionar el cierre interior. Avanzar hasta la señal de salida para completar el capítulo. **R** reinicia desde la pantalla de fin.
+
+Los componentes `ProgresionAngelo`, `PuntoProgresionAngelo` y `PuertaProgresionAngelo` controlan los estados y las interacciones bajo la raíz `Progresion_Angelo`. Los eventos serializados para recoger el filtro, recoger el módulo, abrir la salida y completar el nivel permiten conectar los encuentros posteriores.
+
 | Recurso | Ruta relativa a la carpeta de Angelo | Estado |
 | --- | --- | --- |
-| Escena | `Scenes/NivelAngelo.unity` | S01–S10 guardadas y probadas por secciones en Play Mode |
+| Escena | `Scenes/NivelAngelo.unity` | Progresión básica guardada sobre S01–S10 |
+| Progresión | `Scripts/ProgresionAngelo.cs`, `Scripts/PuntoProgresionAngelo.cs` y `Scripts/PuertaProgresionAngelo.cs` | Inventario, conexiones, HUD, circuito de vigilancia y puertas animadas |
+| Maquinaria | `Models/Decoracion/Maquinas` | Consola de vigilancia, generadores de mantenimiento, supercomputador, equipo de filtración y consola del portón |
+| Piezas | `Models/Recolectables` | `hose.glb`, `pb178_wix_air_filter_low.glb` y `mpu-9250_9-dof_imu_sensor_module.glb` reutilizados en las salas y en sus conexiones instaladas |
 | Jugador | `Prefabs/PlayerAngelo.prefab` | Prefab regular independiente, no variante del jugador original |
 | Movimiento | `Scripts/PlayerMovementAngelo.cs` | Copia local adaptada para eliminar referencias al sistema de interacción original |
 | Cámara | `Scripts/CamaraAngelo.cs` | Copia local sin componente de videograbadora |
@@ -90,7 +105,7 @@ Las diez raíces de sección, desde `S01_AccesoVigilancia` hasta `S10_PasoEstrec
 | Remates de S01 | `Models/Arquitectura/S01_Remates.asset` | Recortes de suelo y techo, ingletes, marco y cantos con colisión |
 | Acabados de S01 | `Materials/Arquitectura/S01_*.mat` | Cinco materiales URP locales para papel, moqueta, cielo, rodapiés y hoja blanca |
 
-Objetos raíz guardados en la escena: `PlayerAngelo`, `Directional Light`, `Contexto Nivel Angelo`, `Arquitectura_Angelo`, `backrooms_liblary_entity` y `crying_head`. Las dos últimas raíces ya estaban guardadas al comenzar S10. Las cámaras y los brazos forman parte de la jerarquía del jugador; los brazos se separan de su padre durante la ejecución para evitar deformaciones por escala.
+La escena guarda `PlayerAngelo`, `Directional Light`, `Contexto Nivel Angelo`, `Arquitectura_Angelo`, la maquinaria colocada y `Progresion_Angelo`. Las cámaras del jugador y sus brazos conservan su jerarquía original. Los brazos se separan de su padre durante la ejecución para evitar deformaciones por escala.
 
 La cámara principal y la cámara de brazos conservan FOV 60. La cámara de brazos utiliza el layer existente 9 y se integra como Overlay en el stack de la cámara principal. No se creó ni modificó ningún layer del proyecto. El postprocesado de ambas cámaras está desactivado.
 
@@ -125,6 +140,12 @@ La escena no se añadió a la lista de escenas de compilación ni al flujo de pr
 - Los paquetes, los ajustes de proyecto y los errores de compilación siguen afectando al proyecto común. La separación de recursos no equivale a aislamiento completo del motor.
 
 ## Verificaciones y evidencia
+
+### Progresión básica
+
+- En Play Mode se ejecutaron las interacciones con teclado sintético y posicionamiento de prueba entre salas. Se verificaron la puerta blanca, las cuatro vistas en vivo, el diagnóstico, el bloqueo de servicio, la cubierta del filtro, la recogida en ambos órdenes y el módulo como tercera pieza.
+- Se comprobaron las conexiones individuales, el rechazo del compresor con la reparación incompleta, la apertura, el cruce con **W**, el cierre interior y la pantalla de capítulo completado. **R** recargó la escena y dejó vacíos los estados de recogida e instalación.
+- Se revisaron las cuatro cámaras y los rótulos en vistas renderizadas. Un recorrido físico complementario con el CharacterController transitó diez tramos entre los hitos, con 1.304,1 m acumulados en la ruta calculada. Se usó una malla de navegación temporal para calcular el trazado. La prueba se realizó por tramos y no mide la duración de una partida humana.
 
 ### Construcción y pruebas del tramo piloto de S02
 
@@ -215,19 +236,17 @@ Se contrastó el prompt con AGENTS.md y ARQUITECTURA_MAESTRA.md. Se incorporaron
 
 ## Pendientes y limitaciones
 
-1. Hacer una prueba integral del recorrido entre las diez secciones. Las pruebas actuales cubren cada sección y sus conexiones.
+1. Probar una partida manual completa para afinar la orientación entre salas y medir su duración. La verificación de la progresión básica cubre sus hitos físicos y funcionales.
 2. El recodo oriental de S07 mantiene una cota provisional de +0,20 m en el pictograma sin rótulo. En S03 siguen por confirmar la cota de D (+0,60 m en la sala frente a +1,20 m en el pictograma) y el desnivel del fondo ciego noreste.
-3. Incorporar mobiliario, vigilancia, audio, interacciones y eventos en sus fases respectivas, incluida la reparación y activación del portón de S05. El paquete de decoración mantiene los modelos fuente, MTL y atlas en la misma carpeta.
-4. Probar las transiciones entre niveles cuando el equipo acuerde su integración.
-5. Al retomar S02, Git ya mostraba cambios en `Packages/manifest.json`, `Packages/packages-lock.json` y tres archivos de `ProjectSettings` (ProBuilder, Shader Graph y URP), además de los archivos nuevos del módulo.
+3. Integrar los encuentros, sus puntos de control y la huida. Quedan pendientes el audio específico de maquinaria y el rastro de orientación.
+4. Integrar la transición al siguiente capítulo y verificar una compilación del juego cuando el equipo incorpore `NivelAngelo` al flujo compartido.
 
-Siguiente paso recomendado: evaluar el piloto en primera persona antes de extender sus cotas. Queda pendiente el recorrido integral de S01–S10 antes del equipamiento.
+El siguiente paso es enlazar el encuentro del Ocupante y la huida con los estados de servicio y recogida de piezas.
 
 ## Historial reciente
 
 | Fecha local | Tarea | Resultado |
 | --- | --- | --- |
-| 2026-11-29 | Construir y verificar S04 | Acceso plegado y mantenimiento guardados. Junta con S03, nueve gradas, giro de puerta y recorrido de ida y vuelta comprobados |
 | 2026-11-29 | Construir y verificar S05 | Unión con S02, seis gradas, sala mecánica y salida guardadas. Pruebas de ambas puertas y recorrido de ida y vuelta con PlayerAngelo |
 | 2026-11-29 | Construir y verificar S06 | Cuatro recintos guardados, cinco marcos medidos y enlace con S02 comprobado. PlayerAngelo recorrió las salas y ambos cortes futuros y regresó al cruce |
 | 2026-11-30 | Construir y verificar S07 | Tres salas, seis escaleras y tres puertas guardadas. Cuatro enlaces transitados y corte de S08 medido. Ida y vuelta de 715,84 m |
@@ -237,5 +256,6 @@ Siguiente paso recomendado: evaluar el piloto en primera persona antes de extend
 | 2026-12-01 | Estimar cambios de escala | Se revisaron las cotas documentadas y la escena activa. Se propuso un tramo piloto en S02. Sin cambios funcionales |
 | 2026-12-02 | Construir y verificar el piloto de S02 | Tramo de 10,00 m, ancho central de 3,80 m, techo de 4,80 m y recorrido probado en ambos sentidos |
 | 2026-12-02 | Duplicar el ancho y la altura del piloto de S02 | Ancho central de 7,60 m y techo a 9,60 m. Tramo de 10,00 m recorrido en ambos sentidos |
+| 2026-12-02 | Implementar la progresión básica | Entrada, vigilancia, tres piezas, servicio, reparación, portón y fin del capítulo verificados en Play Mode |
 
 Actualizar este documento antes de cerrar cada prompt relacionado con el nivel. Mantener el estado consolidado y un máximo de diez entradas de historial; no acumular afirmaciones obsoletas ni verificaciones que no se hayan ejecutado.
