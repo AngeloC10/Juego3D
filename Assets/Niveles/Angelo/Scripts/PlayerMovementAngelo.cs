@@ -45,6 +45,7 @@ public class PlayerMovementAngelo : MonoBehaviour
     private AudioSource audioSourceJadeo;
     private float multiplicadorVelocidadTemporal = 1f;
     private bool bloquearSprintTemporal = false;
+    private float velocidadSigilo = float.PositiveInfinity;
     private bool limiteZonaCajaActivo = false;
     private Vector3 centroZonaCaja;
     private float mitadZonaCajaX = 1.65f;
@@ -132,6 +133,7 @@ public class PlayerMovementAngelo : MonoBehaviour
         ActualizarEstamina();
 
         float rapidez = (Esprintando ? Mathf.Max(Velocidad, VelocidadEsprint) : Velocidad) * multiplicadorVelocidadTemporal;
+        if (!Esprintando) rapidez = Mathf.Min(rapidez, velocidadSigilo);
         // Suavizar solamente la rapidez: la dirección siempre sigue la mirada y las teclas.
         // Interpolar un vector mundial conserva impulso lateral al girar la cámara.
         float rapidezObjetivo = rapidez * factor * movimiento.magnitude;
@@ -255,6 +257,25 @@ public class PlayerMovementAngelo : MonoBehaviour
         OnEstaminaCambiada?.Invoke(estaminaActual, estaminaMaxima);
     }
 
+    public void EstablecerVelocidadSigilo(float limite)
+    {
+        velocidadSigilo = limite;
+    }
+
+    public void RestaurarEn(Transform punto)
+    {
+        controller.enabled = false;
+        transform.SetPositionAndRotation(punto.position, punto.rotation);
+        velocidadVertical = Vector3.zero;
+        velocidadHorizontal = Vector3.zero;
+        VelocidadHorizontalActual = 0f;
+        Esprintando = false;
+        controller.enabled = true;
+        EstablecerVelocidadSigilo(float.PositiveInfinity);
+        RestaurarEstaminaCompleta();
+        if (brazos != null) brazos.RestaurarReposo();
+    }
+
     public void EstablecerPenalizacionDolor(bool activo, float multVelocidad = 0.28f)
     {
         multiplicadorVelocidadTemporal = activo ? Mathf.Clamp(multVelocidad, 0.05f, 1f) : 1f;
@@ -270,6 +291,10 @@ public class PlayerMovementAngelo : MonoBehaviour
     }
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+        if (velocidadHorizontal.sqrMagnitude > .01f &&
+            hit.collider.TryGetComponent<ObstaculoSonoroAngelo>(out var obstaculo))
+            obstaculo.RegistrarContacto(this, hit.moveDirection);
+
         // Verificar si el objeto con el que chocamos tiene un Rigidbody
         Rigidbody body = hit.collider.attachedRigidbody;
 

@@ -45,7 +45,6 @@ namespace Juego.Niveles.Angelo
         private string indicacion;
         private string aviso;
         private float avisoHasta;
-        private float detenerFalloEn;
         private bool entradaAbierta;
         private bool servicioAbierto;
         private bool filtroHabilitado;
@@ -65,13 +64,6 @@ namespace Juego.Niveles.Angelo
 
         private void Update()
         {
-            if (detenerFalloEn > 0 && Time.time >= detenerFalloEn)
-            {
-                detenerFalloEn = 0;
-                if (!abriendoSalida)
-                    porton.MoverA(0);
-            }
-
             if (cerrandoSalida && porton.Cerrada && !Completado &&
                 Vector3.Distance(jugador.transform.position, finalCapitulo.position) <= 2f)
             {
@@ -138,10 +130,11 @@ namespace Juego.Niveles.Angelo
             {
                 Accion.Entrada => entradaAbierta ? null : "Abrir puerta blanca",
                 Accion.Vigilancia => "Consultar cámaras",
-                Accion.ControlMecanico when cerrandoSalida => null,
-                Accion.ControlMecanico when abriendoSalida => null,
-                Accion.ControlMecanico when Instaladas == TodasLasPiezas => "Activar compresor",
-                Accion.ControlMecanico => averiaDetectada ? "Consultar avería" : "Probar portón",
+                Accion.ControlMecanico or Accion.InstalarModulo when abriendoSalida => null,
+                Accion.InstalarModulo when Tiene(Recogidas, Pieza.Modulo) && !Tiene(Instaladas, Pieza.Modulo) =>
+                    "Instalar módulo de control",
+                Accion.ControlMecanico or Accion.InstalarModulo =>
+                    Instaladas == TodasLasPiezas ? "Abrir portón" : "Consultar piezas pendientes",
                 Accion.EquipoFiltracion => filtroHabilitado ? null : "Detener y abrir equipo de filtración",
                 Accion.Servicio => servicioAbierto ? null : "Abrir acceso de servicio",
                 Accion.CerrarSalida => abriendoSalida && porton.Abierta && !cerrandoSalida &&
@@ -166,6 +159,12 @@ namespace Juego.Niveles.Angelo
                     break;
                 case Accion.ControlMecanico:
                     AccionarPorton();
+                    break;
+                case Accion.InstalarModulo:
+                    if (Tiene(Recogidas, Pieza.Modulo) && !Tiene(Instaladas, Pieza.Modulo))
+                        Instalar(punto, Pieza.Modulo);
+                    else
+                        AccionarPorton();
                     break;
                 case Accion.EquipoFiltracion:
                     filtroHabilitado = true;
@@ -198,22 +197,19 @@ namespace Juego.Niveles.Angelo
 
         private void AccionarPorton()
         {
-            if (Instaladas == TodasLasPiezas)
+            if (abriendoSalida)
+                return;
+
+            if (Instaladas != TodasLasPiezas)
             {
-                abriendoSalida = true;
-                porton.MoverA(1);
-                alAbrirSalida?.Invoke();
+                averiaDetectada = true;
+                MostrarAviso("Portón bloqueado. Falta instalar " + Nombres(TodasLasPiezas & ~Instaladas) + ".");
+                return;
             }
-            else
-            {
-                if (!averiaDetectada)
-                {
-                    averiaDetectada = true;
-                    porton.MoverA(.19f);
-                    detenerFalloEn = Time.time + 1.35f;
-                }
-                MostrarAviso("Portón averiado. Falta instalar " + Nombres(TodasLasPiezas & ~Instaladas) + ".");
-            }
+
+            abriendoSalida = true;
+            porton.MoverA(1);
+            alAbrirSalida?.Invoke();
         }
 
         private void Recoger(PuntoProgresionAngelo punto, Pieza pieza)
@@ -253,7 +249,8 @@ namespace Juego.Niveles.Angelo
 
             Instaladas |= pieza;
             punto.PiezaInstalada.SetActive(true);
-            MostrarAviso(Instaladas == TodasLasPiezas ? "Reparación completa. Activa el compresor." : "Conexión reparada.");
+            MostrarAviso(Instaladas == TodasLasPiezas ? "Abre el portón desde el panel de control." :
+                "Pieza instalada. Falta instalar " + Nombres(TodasLasPiezas & ~Instaladas) + ".");
         }
 
         private void EntrarAVigilancia()
@@ -305,8 +302,13 @@ namespace Juego.Niveles.Angelo
             if (!entradaAbierta) return "Abre la puerta blanca";
             if (cerrandoSalida) return "Avanza hasta el fondo de la salida";
             if (abriendoSalida) return porton.Abierta ? "Cruza el portón y acciona el cierre" : "Espera a que se abra el portón";
-            if (Instaladas == TodasLasPiezas) return "Activa el compresor";
-            if (Recogidas == TodasLasPiezas) return "Vuelve al portón e instala las tres piezas";
+            if (Instaladas == TodasLasPiezas) return "Abre el portón desde el panel de control";
+            if (Recogidas == TodasLasPiezas)
+            {
+                if (!Tiene(Instaladas, Pieza.Manguera)) return "Instala la manguera en el generador de la sala mecánica";
+                if (!Tiene(Instaladas, Pieza.Filtro)) return "Instala el filtro en la caja eléctrica de la sala mecánica";
+                return "Instala el módulo en el panel de control";
+            }
             if (!averiaDetectada && Recogidas == Pieza.Ninguna)
                 return vistaConsultada ? "Localiza el portón por el pasillo principal" : "Busca el puesto de vigilancia";
             if (Tiene(Recogidas, PrimerasPiezas))

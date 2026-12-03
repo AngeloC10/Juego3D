@@ -1,8 +1,8 @@
 # Estado y contexto — Nivel de Angelo
 
-Última actualización: 2026-12-02 - America/Lima.
+Última actualización: 2026-12-03 - America/Lima.
 
-Última tarea: implementar y verificar la progresión básica desde la puerta blanca hasta la salida de S05.
+Última tarea: conectar las tres máquinas de S05 con la instalación de piezas y la apertura del portón.
 
 ## Objetivo del nivel
 
@@ -59,10 +59,10 @@ Las diez raíces de sección, desde `S01_AccesoVigilancia` hasta `S10_PasoEstrec
 ### Progresión básica
 
 1. Mirar un punto de interacción y pulsar **E** para abrir la puerta blanca, consultar equipos o recoger piezas. La terminal de S01 muestra cuatro cámaras en vivo con una sola cámara activa. Cambiar vista con **E** o las flechas y salir con **Q** o **Esc**.
-2. Probar el portón en la consola de S05. Las hojas hacen un intento corto, vuelven a cerrar y la interfaz indica las conexiones pendientes.
+2. Consultar las piezas pendientes con **E** en el panel de control de S05. El portón permanece cerrado mientras falte alguna pieza.
 3. Recoger la manguera en S04 y el cartucho en S08 en cualquier orden. En S08, accionar el paro para abrir la cubierta antes de retirar el cartucho.
-4. Abrir el acceso de servicio con las primeras dos piezas y recoger el módulo en el recinto lateral de S06. En la consola de S05, instalar las tres piezas en las conexiones **AIRE**, **FILTRO** y **CONTROL**.
-5. Activar el compresor, cruzar el portón y accionar el cierre interior. Avanzar hasta la señal de salida para completar el capítulo. **R** reinicia desde la pantalla de fin.
+4. Abrir el acceso de servicio con las primeras dos piezas y recoger el módulo en el recinto lateral de S06. En la sala mecánica de S05, instalar con **E** la manguera en el generador, el filtro en la caja eléctrica y el módulo en el panel de control. Cada pieza aparece montada en su máquina y se pueden instalar en cualquier orden.
+5. Volver al panel de control y pulsar **E** para abrir el portón. Cruzarlo y accionar el cierre interior. Avanzar hasta la señal de salida para completar el capítulo. **R** reinicia desde la pantalla de fin.
 
 Los componentes `ProgresionAngelo`, `PuntoProgresionAngelo` y `PuertaProgresionAngelo` controlan los estados y las interacciones bajo la raíz `Progresion_Angelo`. Los eventos serializados para recoger el filtro, recoger el módulo, abrir la salida y completar el nivel permiten conectar los encuentros posteriores.
 
@@ -70,7 +70,7 @@ Los componentes `ProgresionAngelo`, `PuntoProgresionAngelo` y `PuertaProgresionA
 | --- | --- | --- |
 | Escena | `Scenes/NivelAngelo.unity` | Progresión básica guardada sobre S01–S10 |
 | Progresión | `Scripts/ProgresionAngelo.cs`, `Scripts/PuntoProgresionAngelo.cs` y `Scripts/PuertaProgresionAngelo.cs` | Inventario, conexiones, HUD, circuito de vigilancia y puertas animadas |
-| Maquinaria | `Models/Decoracion/Maquinas` | Consola de vigilancia, generadores de mantenimiento, supercomputador, equipo de filtración y consola del portón |
+| Maquinaria | `Models/Decoracion/Maquinas` | S05 usa `simple_control_panel.glb` para el módulo y la apertura, `industrial_electrical_box-11mb.glb` para el filtro y `simple_generatorfixed.glb` para la manguera |
 | Piezas | `Models/Recolectables` | `hose.glb`, `pb178_wix_air_filter_low.glb` y `mpu-9250_9-dof_imu_sensor_module.glb` reutilizados en las salas y en sus conexiones instaladas |
 | Jugador | `Prefabs/PlayerAngelo.prefab` | Prefab regular independiente, no variante del jugador original |
 | Movimiento | `Scripts/PlayerMovementAngelo.cs` | Copia local adaptada para eliminar referencias al sistema de interacción original |
@@ -140,6 +140,11 @@ La escena no se añadió a la lista de escenas de compilación ni al flujo de pr
 - Los paquetes, los ajustes de proyecto y los errores de compilación siguen afectando al proyecto común. La separación de recursos no equivale a aislamiento completo del motor.
 
 ## Verificaciones y evidencia
+
+### Máquinas y portón de S05
+
+- Se guardaron las tres conexiones en `Scenes/NivelAngelo.unity` mediante MCP Unity. Cada modelo tiene un collider de malla y activa su pieza instalada. Se retiraron los puntos y rótulos de la consola anterior. `Scripts/ProgresionAngelo.cs` administra la interacción del panel y mantiene el portón cerrado hasta que las tres piezas estén instaladas.
+- En Play Mode, con el inventario preparado y pulsaciones sintéticas de **E**, se comprobó el bloqueo inicial, la instalación del módulo como primera pieza, el bloqueo con piezas pendientes, la aparición de las tres piezas y la apertura completa tras una pulsación adicional en el panel. Se revisaron las tres vistas renderizadas y se ajustó la posición del filtro entre las palancas. La prueba se centró en S05.
 
 ### Progresión básica
 
@@ -247,7 +252,6 @@ El siguiente paso es enlazar el encuentro del Ocupante y la huida con los estado
 
 | Fecha local | Tarea | Resultado |
 | --- | --- | --- |
-| 2026-11-29 | Construir y verificar S05 | Unión con S02, seis gradas, sala mecánica y salida guardadas. Pruebas de ambas puertas y recorrido de ida y vuelta con PlayerAngelo |
 | 2026-11-29 | Construir y verificar S06 | Cuatro recintos guardados, cinco marcos medidos y enlace con S02 comprobado. PlayerAngelo recorrió las salas y ambos cortes futuros y regresó al cruce |
 | 2026-11-30 | Construir y verificar S07 | Tres salas, seis escaleras y tres puertas guardadas. Cuatro enlaces transitados y corte de S08 medido. Ida y vuelta de 715,84 m |
 | 2026-11-30 | Construir y verificar S08 | Vestíbulo y filtración enlazados con E2. Dos puertas, mampara y corte de S09 medidos. Ida y vuelta de 245,78 m |
@@ -257,5 +261,6 @@ El siguiente paso es enlazar el encuentro del Ocupante y la huida con los estado
 | 2026-12-02 | Construir y verificar el piloto de S02 | Tramo de 10,00 m, ancho central de 3,80 m, techo de 4,80 m y recorrido probado en ambos sentidos |
 | 2026-12-02 | Duplicar el ancho y la altura del piloto de S02 | Ancho central de 7,60 m y techo a 9,60 m. Tramo de 10,00 m recorrido en ambos sentidos |
 | 2026-12-02 | Implementar la progresión básica | Entrada, vigilancia, tres piezas, servicio, reparación, portón y fin del capítulo verificados en Play Mode |
+| 2026-12-03 | Conectar las máquinas de S05 | Manguera, filtro y módulo montados en sus modelos. Bloqueo y apertura desde el panel verificados en Play Mode |
 
 Actualizar este documento antes de cerrar cada prompt relacionado con el nivel. Mantener el estado consolidado y un máximo de diez entradas de historial; no acumular afirmaciones obsoletas ni verificaciones que no se hayan ejecutado.
